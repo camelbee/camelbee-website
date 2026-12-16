@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate Apache Camel microservices with your exact stack — 21 interfaces and 23 backends on Spring Boot or Quarkus, with tests that pass on the first build.">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CamelBee" />
+  <meta property="og:title" content="CamelBee — Spring Boot &amp; Quarkus Microservice Generator (Powered by Apache Camel)" />
+  <meta property="og:description" content="Apache Camel microservices generated with your exact stack: 21 interfaces, 23 backends, Spring Boot or Quarkus, and test suites that run against real containers. Open source: run the generator yourself, in the browser or from your AI tool via MCP." />
+  <meta property="og:url" content="https://www.camelbee.io/" />
+  <meta property="og:image" content="https://www.camelbee.io/images/camelbee_logo_small.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CamelBee — Spring Boot &amp; Quarkus Microservice Generator (Powered by Apache Camel)" />
+  <meta name="twitter:description" content="Generate production-ready Spring Boot or Quarkus microservices visually, or from Claude Code, Cursor, Codex, OpenCode, Copilot via MCP. Powered by Apache Camel." />
+  <meta name="twitter:image" content="https://www.camelbee.io/images/camelbee_logo_small.png" />
+
+  <title>CamelBee — Spring Boot &amp; Quarkus Microservice Generator (Powered by Apache Camel)</title>
+  <link rel="canonical" href="https://www.camelbee.io/" />
+  <link rel="icon" type="image/png" href="images/camelbee_logo_small.png" />
+  <link rel="stylesheet" href="google_style.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary-color: #4285F4;
+      --secondary-color: #7B1FA2;
+      --accent-green: #4CAF50;
+      --accent-amber: #DAA520;
+      --text-dark: #1a1a2e;
+      --text-light: #555;
+      --border-color: #e0e0e0;
+      --bg-light: #fafafa;
+      --bg-white: #ffffff;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --radius: 8px;
+    }
+
+    [id] {
+      scroll-margin-top: 80px;
+    }
+
+    code {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+
+    #testing-devops code {
+      background: rgba(255,255,255,0.15);
+      color: #a5d6a7;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .buttons a {
+      flex: 1 1 200px;
+      max-width: 250px;
+      text-align: center;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .buttons a:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .primary-btn {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background-color: #3367D6;
+    }
+
+    .secondary-btn {
+      background-color: #f0f4ff;
+      color: var(--primary-color);
+      border: 1px solid #d0ddf7;
+    }
+
+    .secondary-btn:hover {
+      background-color: #dce6fa;
+      color: #3367D6;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Visual Example Section */
+    .visual-example {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+      padding: 3rem 2rem;
+      border-radius: var(--radius);
+      margin: 3rem 0;
+    }
+
+    .visual-example h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .example-caption {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .example-caption strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .visual-example img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: block;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary-color);
+      text-align: center;
+    }
+
+    .step-card ul {
+      text-align: center;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .step-card ul li {
+      padding: 0.3rem 0;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    /* IDE Screenshot Section */
+    .ide-section {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 3rem 2rem;
+      border-radius: var(--radius);
+      margin: 3rem 0;
+    }
+
+    .ide-section h2 {
+      color: #4285F4;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .ide-section img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid #e0e0e0;
+    }
+
+    /* Table Styling */
+    .interfaces-backends-table {
+      width: 100%;
+      max-width: 1200px;
+      margin: 2rem auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      border-collapse: collapse;
+      font-size: 1rem;
+      background-color: var(--bg-white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .interfaces-backends-table th,
+    .interfaces-backends-table td {
+      padding: 1.5rem;
+      vertical-align: top;
+      border-bottom: 1px solid #eee;
+    }
+
+    .interfaces-backends-table th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .interfaces-backends-table td {
+      text-align: center;
+    }
+
+    .hero-link {
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .hero-link:hover { border-bottom-color: var(--primary-color); }
+
+    .tech-block {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.75rem;
+      text-align: left;
+    }
+
+    .tech-block h3 {
+      margin: 0 0 1.1rem 0;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-count {
+      background-color: var(--primary-color);
+      color: #fff;
+      border-radius: 6px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .tech-sub { font-weight: 400; color: var(--text-light); font-size: 0.95rem; }
+
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .tech-chip {
+      background-color: #f4f7fb;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .tech-note {
+      margin: 1.1rem 0 0 0;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    /* GENERATION DIAGRAM (hero) */
+    .gen-diagram {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 1.75rem auto 1.5rem auto;
+      flex-wrap: wrap;
+    }
+
+    .gen-col {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.25rem;
+      flex: 1 1 220px;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .gen-core {
+      max-width: 340px;
+      border-top: 4px solid var(--primary-color);
+    }
+
+    .gen-col-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 0.7rem;
+    }
+
+    .gen-chip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      width: 100%;
+    }
+
+    .gen-chip-stack .tech-chip {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .gen-col-caption {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .gen-core-framework {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .gen-core-tagline {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-style: italic;
+      margin-bottom: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .gen-or {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 0.85em;
+    }
+
+    .gen-core-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .gen-core-grid span {
+      background: #f4f7fb;
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .gen-core-stat {
+      margin-top: 0.9rem;
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(66, 133, 244, 0.08);
+      border: 1px solid rgba(66, 133, 244, 0.25);
+      border-radius: 6px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .gen-core-stat-num {
+      color: var(--primary-color);
+      font-weight: 800;
+    }
+
+    .gen-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .gen-diagram { flex-direction: column; align-items: center; }
+      .gen-arrow { transform: rotate(90deg); margin: -0.3rem 0; }
+      .gen-col, .gen-core { max-width: 320px; width: 100%; }
+    }
+
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1rem;
+    }
+
+    .features-4col {
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1600px;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1100px) {
+      .features-4col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-4col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: var(--bg-white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    /* Testing Section */
+    #testing-devops {
+      background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: var(--radius);
+      margin: 3rem 0;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    #testing-devops h2 {
+      color: white;
+      text-align: center;
+    }
+
+    #testing-devops ul {
+      list-style-type: none;
+      padding-left: 0;
+      max-width: 900px;
+      margin: 2rem auto;
+      text-align: left;
+    }
+
+    #testing-devops ul li {
+      padding: 0.8rem 0;
+      padding-left: 2rem;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    #testing-devops ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+      color: #a5d6a7;
+      font-size: 1.3rem;
+    }
+
+    #testing-devops .testing-footer {
+      display: block;
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Main Thumbnail Images */
+    .main-thumbnail {
+      max-width: 300px;
+      height: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 1rem;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    .main-thumbnail:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+      z-index: 10000;
+    }
+
+    .lightbox-close:hover {
+      color: #ccc;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .section h2 {
+        font-size: 1.6rem;
+      }
+
+      .buttons a {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .visual-example {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <a href="index.html"><img src="images/camelbee_logo_small.png" alt="CamelBee Logo"></a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#why-not-ai">Why CamelBee</a>
+    <a href="#claude-code">AI Tool</a>
+    <a href="#interfaces-backends">Interfaces &amp; Backends</a>
+    <a href="#articles">Articles</a>
+    <a href="prompt-recipes.html">Prompt Recipes</a>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="#get-started" class="primary-btn" style="padding: 0.5rem 1.2rem; border-radius: var(--radius); font-weight: 700; text-decoration: none;">Get Started</a>
+  </nav>
+</header>
+
+<!-- HOME / HERO SECTION -->
+<section class="hero" id="home" style="padding: 0.5rem 2rem; margin: 0;">
+  <h1>Apache Camel Microservices, Generated With Your Exact Stack<br>
+    <span style="font-size: 0.62em; font-weight: 500; color: var(--text-light); display: block; max-width: 950px; margin: 0.7rem auto 0 auto; line-height: 1.5;"><a class="hero-link" href="#interfaces-backends">21 interfaces and 23 backends</a>, on Spring Boot or Quarkus — with unit, integration and black-box tests that run against real backends and pass on the first build.</span>
+  </h1>
+
+  <!-- GENERATION DIAGRAM -->
+  <div class="gen-diagram">
+    <div class="gen-col gen-input">
+      <div class="gen-col-label">You choose</div>
+      <div class="gen-chip-stack">
+        <span class="tech-chip">REST</span>
+        <span class="tech-chip">Kafka</span>
+        <span class="tech-chip">gRPC</span>
+        <span class="tech-chip">MCP</span>
+        <span class="tech-chip">SOAP</span>
+        <span class="tech-chip">WebSocket</span>
+        <span class="tech-chip">GraphQL</span>
+      </div>
+      <div class="gen-col-caption"><a class="hero-link" href="#interfaces-backends">+ 14 more interfaces</a></div>
+    </div>
+
+    <div class="gen-arrow" aria-hidden="true">&#8594;</div>
+
+    <div class="gen-col gen-core">
+      <div class="gen-col-label">CamelBee generates</div>
+      <div class="gen-core-framework">Spring Boot <span class="gen-or">or</span> Quarkus</div>
+      <div class="gen-core-tagline">a working Order Management microservice, built on your own stack with the CRUD operations you picked — ready to adapt to your domain</div>
+      <div class="gen-core-grid">
+        <span>3-layer Camel routes</span>
+        <span>MapStruct mappers + error handling</span>
+        <span>Unit + integration + black-box tests</span>
+        <span>Docker Compose + k6 load tests</span>
+        <span>CI/CD + Checkstyle/PMD/SpotBugs gate</span>
+        <span>Embedded debugger + metrics UI</span>
+        <span>AI-tool context files</span>
+      </div>
+      <div class="gen-core-stat"><span class="gen-core-stat-num">90%+</span> test coverage, out of the box</div>
+    </div>
+
+    <div class="gen-arrow" aria-hidden="true">&#8594;</div>
+
+    <div class="gen-col gen-output">
+      <div class="gen-col-label">Talks to</div>
+      <div class="gen-chip-stack">
+        <span class="tech-chip">PostgreSQL</span>
+        <span class="tech-chip">MongoDB</span>
+        <span class="tech-chip">AWS S3</span>
+        <span class="tech-chip">Cache</span>
+        <span class="tech-chip">Kafka</span>
+        <span class="tech-chip">AWS DynamoDB</span>
+        <span class="tech-chip">LangChain4j</span>
+      </div>
+      <div class="gen-col-caption"><a class="hero-link" href="#interfaces-backends">+ 16 more backends</a></div>
+    </div>
+  </div>
+
+  <p style="max-width: 900px; margin: 1rem auto 1.25rem auto; font-size: 1.15rem;">
+    <strong>Apache Camel</strong> is the open-source integration framework for connecting APIs, message brokers,
+    databases, file systems, cloud services and language models. Choose what your service exposes and what it
+    integrates with, and CamelBee generates a complete service rather than a skeleton — decided once and applied
+    consistently across every interface and backend you add.
+  </p>
+  <p style="max-width: 900px; margin: 0 auto 1.25rem auto; font-size: 1.15rem;">
+    Every project ships ready for AI to extend — rules and commands for Claude Code, Cursor, Codex, OpenCode and
+    Copilot, plus an embedded debugger that verifies generated code at runtime rather than by inspection.
+  </p>
+  <p style="max-width: 900px; margin: 0 auto 1.5rem auto; font-size: 1rem; color: var(--text-light);">
+    Open source under the Apache 2.0 license. You run the generator on your own machine: no account, no API key.
+  </p>
+  <div class="buttons">
+    <a href="#get-started" class="primary-btn" style="line-height: 1.2;">
+      Get Started
+      <span style="display: block; font-size: 0.72em; font-weight: 400; opacity: 0.9; margin-top: 0.2rem;">One Docker command</span>
+    </a>
+    <a href="#claude-code" class="primary-btn" style="background-color: #4CAF50; line-height: 1.2;">
+      MCP Server
+      <span style="display: block; font-size: 0.72em; font-weight: 400; opacity: 0.9; margin-top: 0.2rem;">Use from your AI tool</span>
+    </a>
+    <a href="https://github.com/camelbee/camelbee" class="secondary-btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </div>
+  <div style="max-width: 900px; margin: 1.25rem auto 0 auto; font-size: 0.95rem; color: var(--text-light); line-height: 1.7; padding: 0 1rem; text-align: left;">
+    <p style="margin: 0.3rem 0;"><strong style="color: var(--text-dark);">Web UI</strong> — Configure the interfaces, backends and framework in the browser, then download a ready-to-run Maven project. The workflow is Spring Initializr's; the result is a working integration service rather than an empty skeleton.</p>
+    <p style="margin: 0.3rem 0;"><strong style="color: var(--text-dark);">MCP Server</strong> — The same container also serves an endpoint your AI assistant calls over the Model Context Protocol. Describe the service you need and the generated project appears in your workspace.</p>
+  </div>
+</section>
+
+<!-- GET STARTED SECTION -->
+<section class="section" id="get-started" style="padding: 2rem 5%; max-width: 100%;">
+  <h2>Get Started</h2>
+  <div style="max-width: 720px; margin: 0 auto; background: var(--bg-white); border: 2px solid var(--primary-color); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); text-align: left;">
+    <p style="margin: 0 0 0.6rem 0;"><strong>1. Start the generator.</strong> You only need Docker:</p>
+<pre style="margin: 0 0 1rem 0; background: #1e1e1e; padding: 1rem; border-radius: var(--radius); font-size: 0.85rem; overflow-x: auto; font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;"><code style="background: none; color: #d4d4d4; padding: 0; font-family: inherit; font-weight: normal; text-shadow: none;">docker run --rm -p 8090:8090 camelbee/camelbee-generator:4.2.1</code></pre>
+    <p style="margin: 0 0 0.6rem 0;"><strong>2. Generate your microservice</strong>, whichever way you prefer:</p>
+    <ul style="margin: 0 0 1rem 0; padding-left: 1.5rem;">
+      <li><strong>In the browser:</strong> open <a href="http://localhost:8090">http://localhost:8090</a>, pick your interfaces and backends, connect them and download the project.</li>
+      <li><strong>From your AI tool:</strong> connect it to <code>http://localhost:8090/mcp</code> (<a href="#mcp-setup">setup below</a>) and describe the service you need.</li>
+    </ul>
+    <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">Docker Compose, Kubernetes and the REST API are described in the <a href="https://github.com/camelbee/camelbee-generator" target="_blank" rel="noopener noreferrer">camelbee-generator repository</a>.</p>
+  </div>
+</section>
+
+<!-- VIDEO / SEE IT IN ACTION SECTION -->
+<section class="section" id="watch-demo" style="padding: 1rem 5% 2rem 5%; max-width: 100%;">
+  <h2>See CamelBee in Action</h2>
+  <p style="text-align: center; font-size: 1.15rem; color: var(--text-light); max-width: 900px; margin: 0 auto 1.5rem auto;">
+    A short walkthrough: generate a microservice, then <strong>watch messages flow through your Camel routes</strong> in real time with the embedded debugger — review what AI-generated code actually does, instead of reading it line by line.
+  </p>
+  <a href="https://www.youtube.com/watch?v=K-Qm1NyGqUk" target="_blank" rel="noopener noreferrer" aria-label="Watch the CamelBee walkthrough on YouTube" style="display: block; position: relative; max-width: 760px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <img src="https://img.youtube.com/vi/K-Qm1NyGqUk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/K-Qm1NyGqUk/hqdefault.jpg';" alt="CamelBee walkthrough video" loading="lazy" style="width: 100%; display: block;">
+    <span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; background: rgba(0,0,0,0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">
+      <span style="border-style: solid; border-width: 16px 0 16px 27px; border-color: transparent transparent transparent #fff; margin-left: 6px;"></span>
+    </span>
+  </a>
+</section>
+
+<!-- WHY NOT JUST ASK THE AI -->
+<section class="section" id="why-not-ai" style="padding: 3rem 5%; max-width: 100%;">
+  <h2>“Why not just ask my AI tool to build it?”</h2>
+  <p style="text-align:center; font-size:1.1rem; max-width:900px; margin:0 auto 2rem auto; line-height:1.8;">
+    It can. An assistant will write Camel routes, and it will write unit, integration and black-box tests when you
+    ask for them. The question is what that costs you, and what you are left holding afterwards.
+  </p>
+
+  <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem;">
+    <div style="background:#fff; border:1px solid var(--border-color); border-left:5px solid #c62828; border-radius:var(--radius); box-shadow:var(--shadow); padding:1.5rem 1.7rem;">
+      <h3 style="margin-top:0; color:#b71c1c; font-size:1.15rem; text-align:left;">Starting from an empty directory</h3>
+      <p style="text-align:left; margin-bottom:0.8rem;">Your assistant has to decide everything itself: how routes
+      are layered, where mapping belongs, how errors propagate, how a Kafka consumer is tested, how a container is
+      started and torn down. It makes those calls in isolation, differently every time, and it cannot verify most
+      of them without running the code.</p>
+      <p style="text-align:left; margin-bottom:0.8rem;">So it writes, runs, fails, reads the failure, and rewrites.
+      That loop is longest exactly where it matters most — integration and black-box tests need real brokers and
+      databases, correct wait strategies, seeded data, and the same credentials repeated in four places. Every
+      iteration costs tokens, costs time, and can quietly land on a workaround instead of a fix.</p>
+      <p style="text-align:left; margin-bottom:0;">What you end up with works, but its conventions exist nowhere
+      except in that one conversation. The next feature starts the argument over.</p>
+    </div>
+
+    <div style="background:#fff; border:1px solid var(--border-color); border-left:5px solid var(--accent-green,#2e7d32); border-radius:var(--radius); box-shadow:var(--shadow); padding:1.5rem 1.7rem;">
+      <h3 style="margin-top:0; color:#2e7d32; font-size:1.15rem; text-align:left;">Starting from a CamelBee project</h3>
+      <p style="text-align:left; margin-bottom:0.8rem;">The architecture is already decided and already
+      demonstrated — every operation exists, wired end to end, in the pattern the rest of the project follows. The
+      three test levels already pass against real containers. The rules and commands your assistant reads before it
+      touches anything are in the repository.</p>
+      <p style="text-align:left; margin-bottom:0.8rem;">So it does not design a test harness; it copies the one
+      that already works. It does not guess how errors are handled; it follows the handler that is already wired
+      in. It does not discover that Cassandra needs a wait strategy by watching a suite time out.</p>
+      <p style="text-align:left; margin-bottom:0;">Adapting a working service to your domain is a smaller, far more
+      reliable task than inventing one — fewer iterations, fewer tokens, and a project that still looks like itself
+      after the tenth feature.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center; font-size:1.08rem; max-width:900px; margin:2rem auto 0 auto; line-height:1.8;">
+    The point is not that AI cannot build a Camel microservice. It is that it should not have to rediscover the
+    same architecture, the same test infrastructure and the same mistakes at your expense, on every project.
+  </p>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section class="section" id="how-it-works" style="padding: 3rem 5%; max-width: 100%;">
+  <h2>How It Works</h2>
+  <p style="text-align: center; font-size: 1.15rem; color: var(--text-light); max-width: 900px; margin: 0 auto 2rem auto;">
+    Two phases: <strong>Generate</strong> your starting point, then <strong>Evolve</strong> it safely with AI as your needs grow.
+  </p>
+
+  <h3 style="text-align: left; font-size: 1.3rem; color: var(--primary-color); margin-bottom: 0.5rem; max-width: 1400px; margin-left: auto; margin-right: auto; padding: 0 1rem;">Phase 1 — Generate Your Microservice</h3>
+  <p style="font-size: 1rem; color: var(--text-light); max-width: 1400px; margin: 0 auto 1rem auto; padding: 0 1rem;">
+    Two ways to generate: the <strong>web UI</strong> in your browser, or directly from your <strong>AI tool via MCP</strong>.
+  </p>
+  <div class="features">
+    <div class="feature-card" style="border-top: 4px solid #4285F4;">
+      <div class="step-number">1</div>
+      <h3>Configure &amp; Generate</h3>
+      <p>Pick interfaces (REST, Kafka, gRPC, MCP, etc.), backends, and CRUD operations — in the <strong>web UI</strong>, or by describing what you need to your <strong>AI tool</strong> (which calls the CamelBee MCP Server). Choose <strong>Spring Boot</strong> or <strong>Quarkus</strong> (JVM + native). You get a complete Maven project: Camel routes, MapStruct mappers, 3-level tests, Docker Compose, k6 load tests, and AI-tool context files.</p>
+      <img src="images/generator-ui.png" alt="CamelBee generator web UI" class="main-thumbnail" onclick="openLightbox(this.src)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src);}" tabindex="0" role="button" loading="lazy">
+      <a href="#get-started" class="primary-btn" style="display: inline-block; margin-top: 0.5rem; margin-bottom: 0.5rem;">Get Started</a>
+    </div>
+    <div class="feature-card" style="border-top: 4px solid #4CAF50;">
+      <div class="step-number">2</div>
+      <h3>AI Builds Your Logic</h3>
+      <p>Open the project in your AI tool and just ask: <em>"Replace the Order domain with Payment"</em>, <em>"Add credit-limit validation before the payment backend"</em>, <em>"Run the tests"</em>. The AI follows the 3-layer architecture, Camel DSL patterns, and test patterns shipped with the project — routes, mappers, models, and unit + integration + black-box tests, all consistent with the existing code.</p>
+      <img src="images/claude_developer.png" alt="AI Coding Tool Preview" class="main-thumbnail" onclick="openLightbox(this.src)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src);}" tabindex="0" role="button" loading="lazy">
+    </div>
+    <div class="feature-card" style="border-top: 4px solid #7B1FA2;">
+      <div class="step-number">3</div>
+      <h3>Debug Visually</h3>
+      <p>The embedded React UI runs directly inside your microservice. Watch messages flow through your Camel routes in real-time, inspect payloads, and trace transformations — no external tooling needed. Run <code>/cb-run-tests</code> to verify everything passes, then <code>/cb-debug</code> to launch the debugger.</p>
+      <img src="images/camelbee_debugger.png" alt="Debugger Preview" class="main-thumbnail" onclick="openLightbox(this.src)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src);}" tabindex="0" role="button" loading="lazy">
+    </div>
+  </div>
+
+  <div style="background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); border-left: 4px solid var(--accent-amber); padding: 1.75rem 2rem; border-radius: var(--radius); max-width: 1100px; margin: 2.5rem auto 0 auto;">
+    <p style="margin: 0 0 1rem 0; font-size: 1.15rem; color: var(--text-dark); font-weight: 700; text-align: center;">
+      You start from a working microservice — not a skeleton.
+    </p>
+    <ul style="list-style: none; padding: 0; margin: 0;">
+      <li style="padding: 0.55rem 0 0.55rem 2rem; position: relative; color: var(--text-dark); line-height: 1.65; font-size: 0.98rem;">
+        <span style="position: absolute; left: 0; color: var(--accent-amber); font-weight: bold; font-size: 1.25rem; line-height: 1;">✓</span>
+        <strong>A reference Order API + Purchase backend</strong> — every CRUD operation you selected (Create, List, Get, Replace, Update, Delete, Batch-Create) wired end-to-end through the 3-layer architecture.
+      </li>
+      <li style="padding: 0.55rem 0 0.55rem 2rem; position: relative; color: var(--text-dark); line-height: 1.65; font-size: 0.98rem;">
+        <span style="position: absolute; left: 0; color: var(--accent-amber); font-weight: bold; font-size: 1.25rem; line-height: 1;">✓</span>
+        <strong>Test infrastructure for every interface and backend you picked</strong> — <strong>TestContainers</strong> for databases, brokers, caches, vector stores and FTP/SFTP servers, <strong>WireMock</strong> stubs for REST/SOAP/gRPC backends and LLM providers, a deterministic <strong>MCP server</strong> double for agent tool-calling, Docker Compose orchestrating black-box tests, and unit + integration + black-box tests all passing on day one.
+      </li>
+      <li style="padding: 0.55rem 0 0.55rem 2rem; position: relative; color: var(--text-dark); line-height: 1.65; font-size: 0.98rem;">
+        <span style="position: absolute; left: 0; color: var(--accent-amber); font-weight: bold; font-size: 1.25rem; line-height: 1;">✓</span>
+        <strong>Your AI tool builds on a working foundation, not a blank canvas</strong> — it adapts this reference to your own domain and operations, following patterns that already exist. That's why it works.
+      </li>
+    </ul>
+    <p style="margin: 1.25rem 0 0 0; padding-top: 1rem; border-top: 1px dashed rgba(218, 165, 32, 0.5); font-size: 0.95rem; color: var(--text-dark); text-align: center; font-style: italic;">
+      See it in action: <a href="https://github.com/camelbee/camelbee-examples/tree/main/mcp-servers/product-catalog-mcp" target="_blank" rel="noopener noreferrer" style="font-style: normal; font-weight: 700; color: var(--primary-color);">Product Catalog MCP server</a> — generated with CamelBee, then built by Claude Code in 21 minutes from a single prompt (zero manual corrections). Read the <a href="https://medium.com/@egekaraosmanoglu/guardrailing-claude-code-to-build-production-ready-mcp-servers-e3b844ea2587" target="_blank" rel="noopener noreferrer" style="font-style: normal; font-weight: 600; color: var(--primary-color);">walkthrough →</a>
+    </p>
+  </div>
+
+  <h3 style="text-align: left; font-size: 1.3rem; color: var(--accent-green); margin-top: 3rem; margin-bottom: 1rem; max-width: 1400px; margin-left: auto; margin-right: auto; padding: 0 1rem;">Phase 2 — Evolve with AI</h3>
+  <div class="features">
+    <div class="feature-card" style="border-top: 4px solid #4CAF50;">
+      <div class="step-number">4</div>
+      <h3>Add New Technologies</h3>
+      <p>Need Kafka, gRPC, or a new database months later? Type <code>/cb-add-interface</code> or <code>/cb-add-backend</code> in Claude Code (or invoke the equivalent MCP tool from Cursor, Codex, OpenCode, or Copilot). It calls your local CamelBee MCP server, generates a reference project, and surgically adds only the new pieces into your existing microservice.</p>
+    </div>
+    <div class="feature-card" style="border-top: 4px solid #DAA520;">
+      <div class="step-number">5</div>
+      <h3>Nothing Breaks</h3>
+      <p>Your AI tool follows the same architecture, same patterns, same test structure. New routes, models, mappers, Docker services, TestContainers configs, WireMock stubs, test data producers, and backend verifiers are all included in the reference — the AI tool copies them in, not invents them.</p>
+    </div>
+    <div class="feature-card" style="border-top: 4px solid #7B1FA2;">
+      <div class="step-number">6</div>
+      <h3>Monitor in Production</h3>
+      <p>The embedded <strong>Metrics</strong> and <strong>Health UI</strong> run inside your microservice in any environment — no separate Prometheus/Grafana stack to set up. Track route throughput, error rates, and per-endpoint latencies, and check liveness/readiness from the same React UI you used to debug.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS INTEGRATION SECTION -->
+<section class="section" id="claude-code" style="background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%); padding: 3rem 5%; border-radius: var(--radius); margin: 3rem auto; text-align: center; max-width: 100%; border: 1px solid #d0ddf7;">
+  <h2 id="mcp-setup">Generate Microservices from Your AI Tool via MCP</h2>
+  <p style="text-align: center; font-size: 1.1rem; color: var(--text-light); max-width: 900px; margin: 0 auto 1rem auto;">
+    Claude Code, Cursor, Codex, OpenCode, or Copilot — any AI tool that supports the <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">Model Context Protocol</a> can call the MCP server in the <a href="#get-started" style="color: var(--primary-color);">generator container</a> directly. Just <strong>ask</strong>: <em>"Generate a Spring Boot or Quarkus microservice with Apache Camel routing — REST interface, Kafka backend, called orders-api"</em> — you get a complete Maven project (routes, tests, Docker, embedded debugger UI) delivered straight into your workspace.
+  </p>
+
+  <div style="max-width: 720px; margin: 2rem auto; background: var(--bg-white); border: 2px solid #4CAF50; border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); text-align: left;">
+    <h3 style="color: #4CAF50; text-align: center; margin-bottom: 0.5rem;">CamelBee MCP Server</h3>
+    <p style="text-align: center; margin: 0 0 1.25rem 0; font-size: 0.95rem; color: var(--text-light);">
+      MCP endpoint: <code style="font-size: 0.95rem;">http://localhost:8090/mcp</code> (streamable HTTP, no API key)
+    </p>
+    <p style="font-weight: 700; margin: 0 0 0.4rem 0;">Claude Code:</p>
+<pre style="margin: 0 0 1rem 0; background: #1e1e1e; padding: 1rem; border-radius: var(--radius); font-size: 0.85rem; overflow-x: auto; font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;"><code style="background: none; color: #d4d4d4; padding: 0; font-family: inherit; font-weight: normal; text-shadow: none;">claude mcp add --transport http camelbee http://localhost:8090/mcp</code></pre>
+    <p style="font-weight: 700; margin: 0 0 0.4rem 0;">Other tools: add this to your <code>.mcp.json</code> (or equivalent config):</p>
+<pre style="margin: 0 0 1rem 0; background: #1e1e1e; padding: 1rem; border-radius: var(--radius); font-size: 0.85rem; overflow-x: auto; font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;"><code style="background: none; color: #d4d4d4; padding: 0; font-family: inherit; font-weight: normal; text-shadow: none;">{
+  "mcpServers": {
+    "camelbee": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp"
+    }
+  }
+}</code></pre>
+    <p style="font-size: 0.9rem; color: var(--text-light); margin: 0 0 0.6rem 0;">The container must be running. Generated projects already contain this configuration.</p>
+    <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">Once you've opened a generated project, your AI tool can also call the MCP Server to add new interfaces/backends later without re-generating from scratch.</p>
+  </div>
+
+  <h3 style="margin-top: 3rem; margin-bottom: 0.5rem;">Plus: Every Generated Project Ships AI-Tuned Context Files</h3>
+  <p style="text-align: center; font-size: 1rem; color: var(--text-light); max-width: 900px; margin: 0 auto 1.5rem auto;">
+    Rules, slash commands, and architecture context tuned to CamelBee — so once the project is open in your AI tool, it doesn't just read your code, it <strong>knows how to build on it</strong>. Pick which tools via the <code>aiTools</code> setting, or take them all.
+  </p>
+
+  <table class="interfaces-backends-table" style="max-width: 900px; margin: 0 auto;">
+    <thead>
+    <tr>
+      <th style="width: 30%;">AI Tool</th>
+      <th>Files shipped</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td><strong>Claude Code</strong></td><td style="font-family: monospace; font-size: 0.92rem; text-align: left;">.claude/ · CLAUDE.md · .mcp.json</td></tr>
+    <tr><td><strong>Cursor</strong></td><td style="font-family: monospace; font-size: 0.92rem; text-align: left;">.cursor/ · AGENTS.md</td></tr>
+    <tr><td><strong>Codex</strong></td><td style="font-family: monospace; font-size: 0.92rem; text-align: left;">AGENTS.md</td></tr>
+    <tr><td><strong>OpenCode</strong></td><td style="font-family: monospace; font-size: 0.92rem; text-align: left;">.opencode/ · AGENTS.md · .mcp.json</td></tr>
+    <tr><td><strong>GitHub Copilot</strong></td><td style="font-family: monospace; font-size: 0.92rem; text-align: left;">.github/copilot-instructions.md</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TESTING & DEVOPS SECTION -->
+<section class="section" id="testing-devops">
+  <h2>Every Technology Comes with Full Test Infrastructure</h2>
+  <p style="text-align: center; font-size: 1.15rem; max-width: 950px; margin: 0 auto 2rem auto; line-height: 1.8;">
+    The test infrastructure is written once per technology rather than once per project, and it is verified on the JVM <strong>and on native executables</strong>. Whichever of the <strong>21 interfaces</strong> and <strong>23 backends</strong> you select, the containers, seed data, stubs and verifiers for it already exist — so neither you nor your AI tool has to work out how to test Kafka, Cassandra, gRPC or DynamoDB.
+  </p>
+  <ul>
+    <li><strong>Unit tests</strong> — AdviceWith mocks for every backend endpoint, success + error scenarios</li>
+    <li><strong>Integration tests</strong> — Real containers wherever a real one exists: databases (PostgreSQL, MySQL, MariaDB, Oracle, MSSQL, DB2, Cassandra, MongoDB, DynamoDB), brokers (Kafka, AMQP, JMS, MQTT, RabbitMQ), caches (Redis, Valkey, Infinispan), vector stores (Qdrant, Weaviate, PGVector), FTP and SFTP servers, and LocalStack for AWS services. Everything else is stubbed deterministically: WireMock for REST, SOAP and gRPC backends and for LLM providers, and a purpose-built MCP server double for agent tool-calling</li>
+    <li><strong>Black-box tests</strong> — Fully dockerized end-to-end: app + all backends in Docker Compose, tested via HTTP/MCP/gRPC clients with backend data verification</li>
+    <li><strong>k6 load tests</strong> — Ready-to-run scripts for REST, gRPC, GraphQL, SOAP, WebSocket, and MCP</li>
+    <li><strong>Test data producers</strong> — Pre-built utilities that create test requests, seed database records, publish queue messages, and set up WireMock stubs for each operation</li>
+    <li><strong>Backend verifiers</strong> — Utilities that check the backend actually received the correct data (DB queries, queue reads, file checks) — not just "no error", but real data verification</li>
+    <li><strong>Flyway migrations</strong> — Schema creation and test data seeding per database vendor, per test level</li>
+    <li><strong>Code quality</strong> — Checkstyle, PMD, and SpotBugs pre-configured behind a <code>quality</code> Maven profile, with optional SonarQube analysis when a token is supplied</li>
+    <li><strong>CI/CD</strong> — GitHub Actions and GitLab CI pipelines pre-configured out of the box: parallel build, unit test, quality gate, integration test and black-box test jobs, plus an opt-in native image job for Quarkus</li>
+    <li><strong>Docker Compose</strong> — Production-grade Dockerfiles and Compose files for app + all backend services</li>
+  </ul>
+  <span class="testing-footer">This means your AI tool uses fewer tokens, less time, and makes fewer mistakes — because it follows existing test patterns instead of inventing new ones</span>
+</section>
+
+<!-- FRAMEWORKS SECTION -->
+<section class="section" id="frameworks" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #e0e0e0; padding: 3rem 5%; border-radius: var(--radius); margin: 3rem auto; text-align: center; max-width: 100%;">
+  <h2 style="color: white;">Spring Boot or Quarkus — With Native Executable Support</h2>
+  <p style="text-align: center; font-size: 1.15rem; max-width: 950px; margin: 0 auto 2.5rem auto; line-height: 1.8;">
+    Choose your framework when you generate. Quarkus supports both JVM and native mode — same generated code, two deployment targets.
+  </p>
+  <div class="features">
+    <div class="feature-card" style="background: rgba(255,255,255,0.95);">
+      <h3>Spring Boot</h3>
+      <p>The most widely adopted Java framework. Mature ecosystem, broad library support, familiar to most teams. Full JVM with standard startup and memory profile.</p>
+    </div>
+    <div class="feature-card" style="background: rgba(255,255,255,0.95);">
+      <h3>Quarkus — JVM Mode</h3>
+      <p>Kubernetes-native Java framework. Faster startup than Spring Boot, lower memory usage, live reload with <code>quarkus:dev</code>. CDI-based dependency injection. Great for development and traditional deployments.</p>
+    </div>
+    <div class="feature-card" style="background: rgba(255,255,255,0.95);">
+      <h3>Quarkus — Native Mode</h3>
+      <p><strong>Sub-second startup. Minimal memory.</strong> The same Quarkus project compiles to a native executable via GraalVM — ideal for serverless (AWS Lambda, Azure Functions, Google Cloud Run) and Kubernetes scale-to-zero. All 21 interfaces and 23 backends are tested and verified on native.</p>
+    </div>
+  </div>
+  <p style="text-align: center; font-size: 1.05rem; margin-top: 2rem; color: #b0bec5;">
+    CamelBee handles native compilation requirements automatically — reflection registration, serialization configs, and native-compatible Camel DSL patterns are all included in the generated code. No extra configuration needed to go native.
+  </p>
+</section>
+
+<!-- INTERFACES & BACKENDS SECTION -->
+<section class="section" id="interfaces-backends">
+  <h2>Interfaces &amp; Backends</h2>
+  <p style="text-align:center; max-width:820px; margin:0 auto 0.5rem auto; color:var(--text-light);">
+    Combine any of them. Each one arrives with its routes, mappers, configuration, container and test harness already written.
+  </p>
+  <div class="tech-block">
+    <h3><span class="tech-count">21</span>Interfaces <span class="tech-sub">— what your service exposes</span></h3>
+    <div class="tech-grid">
+      <span class="tech-chip">REST</span>
+      <span class="tech-chip">MCP</span>
+      <span class="tech-chip">WebSocket</span>
+      <span class="tech-chip">GraphQL</span>
+      <span class="tech-chip">SOAP</span>
+      <span class="tech-chip">Kafka</span>
+      <span class="tech-chip">AMQP</span>
+      <span class="tech-chip">JMS</span>
+      <span class="tech-chip">File</span>
+      <span class="tech-chip">FTP</span>
+      <span class="tech-chip">SFTP</span>
+      <span class="tech-chip">SQL</span>
+      <span class="tech-chip">JPA</span>
+      <span class="tech-chip">gRPC</span>
+      <span class="tech-chip">MQTT</span>
+      <span class="tech-chip">RabbitMQ</span>
+      <span class="tech-chip">AWS SQS</span>
+      <span class="tech-chip">Cassandra</span>
+      <span class="tech-chip">MongoDB</span>
+      <span class="tech-chip">AWS DynamoDB</span>
+      <span class="tech-chip">AWS S3</span>
+    </div>
+  </div>
+  <div class="tech-block">
+    <h3><span class="tech-count">23</span>Backends <span class="tech-sub">— what it integrates with</span></h3>
+    <div class="tech-grid">
+      <span class="tech-chip">REST</span>
+      <span class="tech-chip">SOAP</span>
+      <span class="tech-chip">Kafka</span>
+      <span class="tech-chip">AMQP</span>
+      <span class="tech-chip">JMS</span>
+      <span class="tech-chip">File</span>
+      <span class="tech-chip">FTP</span>
+      <span class="tech-chip">SFTP</span>
+      <span class="tech-chip">SQL</span>
+      <span class="tech-chip">JPA</span>
+      <span class="tech-chip">gRPC</span>
+      <span class="tech-chip">Mock</span>
+      <span class="tech-chip">MQTT</span>
+      <span class="tech-chip">RabbitMQ</span>
+      <span class="tech-chip">AWS SQS</span>
+      <span class="tech-chip">Cassandra</span>
+      <span class="tech-chip">MongoDB</span>
+      <span class="tech-chip">AWS DynamoDB</span>
+      <span class="tech-chip">AWS S3</span>
+      <span class="tech-chip">AWS SNS</span>
+      <span class="tech-chip">Cache</span>
+      <span class="tech-chip">LangChain4j Agent</span>
+      <span class="tech-chip">LangChain4j Embeddings</span>
+    </div>
+    <p class="tech-note">
+      <strong>Cache</strong> vendors: Redis, Valkey, Infinispan, Caffeine. &nbsp;
+      <strong>LangChain4j Agent</strong> providers: OpenAI, Anthropic, Mistral AI, Ollama &mdash; optionally with MCP tool access. &nbsp;
+      <strong>LangChain4j Embeddings</strong> vector stores: Qdrant, Weaviate, PGVector, In-Memory. &nbsp;
+      <strong>SQL</strong> and <strong>JPA</strong> vendors: PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, DB2.
+    </p>
+  </div>
+</section>
+
+<!-- ARTICLES SECTION -->
+<section class="section" id="articles">
+  <h2>Articles &amp; Real-World Examples</h2>
+  <p style="text-align: center; font-size: 1.1rem; color: var(--text-light); max-width: 900px; margin: 0 auto 2rem auto;">
+    Example projects built with CamelBee — full source on GitHub, with walkthrough posts on Medium.
+  </p>
+
+  <!-- Prompt Recipes teaser -->
+  <div style="background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); border: 1px solid #f5c842; border-radius: var(--radius); padding: 1.5rem 2rem; max-width: 900px; margin: 0 auto 2rem auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+    <div style="flex: 1 1 400px;">
+      <p style="margin: 0 0 0.3rem 0; font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">
+        📋 Prompt Recipes — Build Microservices with One Prompt
+      </p>
+      <p style="margin: 0; font-size: 0.95rem; color: var(--text-light); line-height: 1.6;">
+        Copy-paste prompts for real use cases: Document Q&amp;A with RAG, AI Support Ticket Triage, B2B File Exchange Gateway, Product Catalog MCP Server. Step 1: generate via CamelBee. Step 2: paste into your AI tool. No IDE required.
+      </p>
+    </div>
+    <a href="prompt-recipes.html" style="flex-shrink: 0; background: var(--accent-amber); color: white; text-decoration: none; font-weight: 700; padding: 0.75rem 1.5rem; border-radius: var(--radius); transition: background 0.2s; white-space: nowrap;" onmouseover="this.style.background='#b8860b'" onmouseout="this.style.background='var(--accent-amber)'">
+      Browse Recipes →
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <h3>Nobody Checks the Calculator. But Keep Watching the Messages</h3>
+      <p>AI writes the code and the tests. What's left to review? One generated service, one order and a <strong>Kafka that is down</strong> show why integrations still need someone watching the messages.</p>
+      <a href="https://medium.com/@egekaraosmanoglu/nobody-checks-the-calculator-but-keep-watching-the-messages-2cdd03b040f4" class="secondary-btn" style="display: inline-block; margin-top: 1rem;" target="_blank" rel="noopener noreferrer">Read on Medium →</a>
+    </div>
+    <div class="feature-card">
+      <h3>AI Built an MCP Server in 21 Minutes</h3>
+      <p>One prompt, zero manual corrections: Claude Code transformed a CamelBee-generated Quarkus project into a <strong>Product Catalog MCP server</strong> with audit logging, full test coverage, and native build — driven entirely by the structured guardrails in the generated <code>CLAUDE.md</code>.</p>
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+        <a href="https://github.com/camelbee/camelbee-examples/tree/main/mcp-servers/product-catalog-mcp" class="secondary-btn" style="display: inline-block;" target="_blank" rel="noopener noreferrer">View Project →</a>
+        <a href="https://medium.com/@egekaraosmanoglu/guardrailing-claude-code-to-build-production-ready-mcp-servers-e3b844ea2587" class="secondary-btn" style="display: inline-block;" target="_blank" rel="noopener noreferrer">Read Walkthrough →</a>
+      </div>
+    </div>
+    <div class="feature-card">
+      <h3>gRPC vs REST — Performance Benchmarks</h3>
+      <p>A <strong>raw CamelBee-generated project</strong>, pushed to GitHub without a single modification, used to benchmark <strong>gRPC vs REST</strong> with Protocol Buffers vs REST with JSON. Out-of-the-box performance numbers from the generator — no optimization work required.</p>
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+        <a href="https://github.com/camelbee/camelbee-examples/tree/main/performance-benchmarks" class="secondary-btn" style="display: inline-block;" target="_blank" rel="noopener noreferrer">View Project →</a>
+        <a href="https://medium.com/@egekaraosmanoglu/apache-camel-performance-benchmarks-grpc-vs-rest-with-protocol-buffers-vs-rest-with-json-a66a3871762b" class="secondary-btn" style="display: inline-block;" target="_blank" rel="noopener noreferrer">Read Benchmarks →</a>
+      </div>
+    </div>
+    <div class="feature-card">
+      <h3>I Review AI Code by Watching It Flow, Not Reading It</h3>
+      <p>Why reading AI-generated code line by line doesn't scale — and how the embedded CamelBee <strong>Debugger</strong> lets you review what a microservice actually does by watching messages flow through its Camel routes in real time.</p>
+      <a href="https://medium.com/@egekaraosmanoglu/i-review-ai-code-by-watching-it-flow-not-reading-it-c74c05937885" class="secondary-btn" style="display: inline-block; margin-top: 1rem;" target="_blank" rel="noopener noreferrer">Read on Medium →</a>
+    </div>
+    <div class="feature-card">
+      <h3>Follow on Medium</h3>
+      <p>Stay up to date with the latest CamelBee tutorials, integration patterns, and deep-dives into Apache Camel microservice development — published regularly on Medium.</p>      <a href="https://medium.com/@egekaraosmanoglu" class="secondary-btn" style="display: inline-block; margin-top: 1rem;" target="_blank" rel="noopener noreferrer">Read on Medium →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXISTING SERVICES SECTION -->
+<section class="section" id="existing-services" style="background: linear-gradient(135deg, #7B1FA2 0%, #4A148C 100%); color: white; padding: 3rem 5%; border-radius: var(--radius); margin: 3rem auto; text-align: center; max-width: 100%;">
+  <h2 style="color: white; text-align: center;">Already Have Camel Microservices?</h2>
+  <p style="text-align: center; font-size: 1.2rem; max-width: 900px; margin: 0 auto 2rem auto; line-height: 1.8;">
+    You don't need to start from scratch! Add CamelBee's core libraries to your existing Apache Camel microservices and instantly unlock the <strong>Debugger</strong>, <strong>Metrics</strong>, and <strong>Health UI</strong> — all as a React embedded UI running directly inside your microservice.
+  </p>
+
+  <div class="features">
+    <div class="feature-card" style="background: rgba(255,255,255,0.95);">
+      <h3>Spring Boot Core</h3>
+      <p>Add the Spring Boot core library to your existing Camel application and start visualizing your routes immediately.</p>
+      <a href="https://github.com/camelbee/camelbee/tree/main/core/springboot-core" target="_blank" rel="noopener noreferrer" class="secondary-btn" style="display: inline-block; margin-top: 1rem;">View Spring Boot Core →</a>
+    </div>
+
+    <div class="feature-card" style="background: rgba(255,255,255,0.95);">
+      <h3>Quarkus Core</h3>
+      <p>Integrate the Quarkus core library into your Camel Quarkus services for real-time debugging and performance monitoring.</p>
+      <a href="https://github.com/camelbee/camelbee/tree/main/core/quarkus-core" target="_blank" rel="noopener noreferrer" class="secondary-btn" style="display: inline-block; margin-top: 1rem;">View Quarkus Core →</a>
+    </div>
+  </div>
+
+  <p style="text-align: center; font-size: 1.1rem; margin-top: 2rem; font-weight: 600;">
+    Simply add the dependency and your existing microservices will have the full CamelBee React embedded UI — Debugger, Metrics, and Health UI — for live debugging and monitoring
+  </p>
+</section>
+
+<!-- BOTTOM LAUNCH SECTION -->
+<section class="hero" id="launch-bottom">
+  <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Ready to Generate Your Microservice?</h2>
+  <p style="font-size: 1.1rem; color: var(--text-light); max-width: 700px; margin: 0 auto 1.5rem auto;">Generate today, evolve tomorrow. Start with one Docker command, and add new technologies anytime from your AI tool.</p>
+  <div class="buttons">
+    <a href="#get-started" class="primary-btn">Get Started</a>
+    <a href="https://github.com/camelbee/camelbee" class="secondary-btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CamelBee. All rights reserved.</p>
+  <p>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a> |
+    <a href="#get-started">Get Started</a> |
+    <a href="https://github.com/camelbee/camelbee-generator" target="_blank" rel="noopener noreferrer">Generator</a> |
+    <a href="prompt-recipes.html">Prompt Recipes</a> |
+    <a href="about.html">About</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="terms.html">Terms</a> | 
+    <a href="https://medium.com/@egekaraosmanoglu" target="_blank" rel="noopener noreferrer">Medium</a> |
+    <a href="https://ginitalent.com" target="_blank" rel="noopener noreferrer">GiniTalent</a>
+  </p>
+</footer>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onclick="closeLightbox()">
+  <span class="lightbox-close" role="button" tabindex="0" aria-label="Close image viewer" onclick="closeLightbox()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeLightbox();}">&times;</span>
+  <img id="lightbox-img" src="" alt="Full screen image" onclick="event.stopPropagation();">
+</div>
+
+<script>
+  function openLightbox(imageSrc) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    lightboxImg.src = imageSrc;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+
+</html>

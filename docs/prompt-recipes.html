@@ -1,0 +1,3466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Copy-paste prompts that build production-ready Spring Boot and Quarkus microservices with Apache Camel. One prompt, full test coverage, no IDE required.">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CamelBee" />
+  <meta property="og:title" content="Prompt Recipes — Build Microservices with One Prompt | CamelBee" />
+  <meta property="og:description" content="Copy-paste prompts for real microservice use cases. Generate the scaffold with the CamelBee generator, paste the recipe into your AI tool, and get a production-ready microservice with full tests." />
+  <meta property="og:url" content="https://www.camelbee.io/prompt-recipes.html" />
+  <meta property="og:image" content="https://www.camelbee.io/images/camelbee_logo_small.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prompt Recipes — Build Microservices with One Prompt | CamelBee" />
+  <meta name="twitter:description" content="Copy-paste prompts for real-world microservice use cases. Step 1: generate via CamelBee. Step 2: paste into your AI tool. No IDE needed." />
+  <meta name="twitter:image" content="https://www.camelbee.io/images/camelbee_logo_small.png" />
+
+  <title>Prompt Recipes — CamelBee</title>
+  <link rel="canonical" href="https://www.camelbee.io/prompt-recipes.html" />
+  <link rel="icon" type="image/png" href="images/camelbee_logo_small.png" />
+  <link rel="stylesheet" href="google_style.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary-color: #4285F4;
+      --secondary-color: #7B1FA2;
+      --accent-green: #4CAF50;
+      --accent-amber: #DAA520;
+      --text-dark: #1a1a2e;
+      --text-light: #555;
+      --border-color: #e0e0e0;
+      --bg-light: #fafafa;
+      --bg-white: #ffffff;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --radius: 8px;
+    }
+
+    [id] { scroll-margin-top: 80px; }
+
+    code {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .buttons a {
+      flex: 1 1 200px;
+      max-width: 250px;
+      text-align: center;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .primary-btn { background-color: var(--primary-color); color: white; }
+    .primary-btn:hover { background-color: #3367D6; transform: translateY(-2px); box-shadow: var(--shadow); }
+    .secondary-btn { background-color: #f0f4ff; color: var(--primary-color); border: 1px solid #d0ddf7; }
+    .secondary-btn:hover { background-color: #dce6fa; color: #3367D6; transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    /* Two-step explainer */
+    .two-step-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      .two-step-grid { grid-template-columns: 1fr; }
+      .two-step-arrow { display: none; }
+    }
+    .two-step-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .two-step-item h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    .two-step-item p { margin: 0; font-size: 0.92rem; color: var(--text-light); line-height: 1.6; }
+    .two-step-arrow { font-size: 2.2rem; color: var(--primary-color); text-align: center; line-height: 1; }
+
+    /* Filter bar */
+    .filter-bar {
+      max-width: 1020px;
+      margin: 0 auto 1.5rem auto;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar span { font-weight: 600; color: var(--text-light); font-size: 0.92rem; }
+    .filter-btn {
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-light);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    /* Recipe grid and cards */
+    .recipe-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .recipe-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      transition: box-shadow 0.2s;
+    }
+    .recipe-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    .recipe-card[data-framework="quarkus"]    { border-left: 5px solid var(--secondary-color); }
+    .recipe-card[data-framework="springboot"] { border-left: 5px solid var(--accent-green); }
+
+    .recipe-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .recipe-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-fw-quarkus    { background: #f3e5f5; color: #7B1FA2; }
+    .badge-fw-springboot { background: #e8f5e9; color: #2e7d32; }
+    .badge-iface         { background: #e8f0fe; color: #1565c0; }
+    .badge-backend       { background: #fff3e0; color: #e65100; }
+    .badge-intermediate  { background: #e3f2fd; color: #1565c0; }
+    .badge-advanced      { background: #fce4ec; color: #b71c1c; }
+
+    .recipe-card h2 {
+      font-size: 1.45rem;
+      margin: 0.5rem 0 0.4rem 0;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+    .recipe-tagline {
+      color: var(--text-light);
+      font-size: 0.98rem;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.65;
+    }
+
+    .recipe-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 680px) { .recipe-body { grid-template-columns: 1fr; } }
+
+    .recipe-what h3, .recipe-gen h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin: 0 0 0.6rem 0;
+    }
+    .recipe-what ul { list-style: none; padding: 0; margin: 0; }
+    .recipe-what ul li {
+      padding: 0.28rem 0 0.28rem 1.4rem;
+      position: relative;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+    .recipe-what ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-green);
+      font-weight: bold;
+    }
+
+    .recipe-gen {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    .recipe-gen p { margin: 0.45rem 0; }
+    .recipe-gen em { color: var(--text-light); font-style: italic; font-size: 0.88rem; }
+
+    /* Action buttons */
+    .recipe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .btn-copy-main {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-copy-main:hover  { background: #3367D6; }
+    .btn-copy-main.copied { background: var(--accent-green); }
+
+    .btn-toggle {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1.3rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-toggle:hover { background: #e8f0fe; color: var(--primary-color); border-color: #c5d8f7; }
+
+    .btn-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius);
+      border: 1px solid #d0ddf7;
+      background: #f0f4ff;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-link:hover { background: #dce6fa; }
+
+    /* Prompt block */
+    .prompt-block {
+      margin-top: 1.5rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #3a3a3a;
+    }
+    .prompt-block-bar {
+      background: #2d2d2d;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prompt-block-bar span { color: #999; font-size: 0.8rem; font-family: monospace; }
+    .btn-copy-inline {
+      background: #444;
+      color: #ccc;
+      border: none;
+      padding: 0.28rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-copy-inline:hover  { background: #555; color: white; }
+    .btn-copy-inline.copied { background: #2e7d32; color: white; }
+
+    .prompt-block pre {
+      margin: 0;
+      background: #1e1e1e;
+      padding: 1.5rem;
+      overflow-x: auto;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .prompt-block pre code {
+      background: none !important;
+      color: #d4d4d4;
+      padding: 0 !important;
+      font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+      font-weight: normal !important;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    /* Coming soon section */
+    .coming-soon-section {
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      border: 1px solid #d0ddf7;
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      margin: 0 1rem 3rem 1rem;
+      max-width: 1020px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .coming-soon-section h2 { font-size: 1.4rem; margin-bottom: 0.7rem; color: var(--text-dark); }
+    .coming-soon-section p  { color: var(--text-light); max-width: 720px; margin: 0 auto 1.5rem auto; font-size: 0.97rem; line-height: 1.7; }
+  </style>
+</head>
+
+<body>
+<header>
+  <a href="index.html"><img src="images/camelbee_logo_small.png" alt="CamelBee Logo"></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#how-it-works">How It Works</a>
+    <a href="index.html#claude-code">AI Tool</a>
+    <a href="index.html#interfaces-backends">Interfaces</a>
+    <a href="index.html#articles">Articles</a>
+    <a href="prompt-recipes.html" style="font-weight: 700; color: var(--primary-color);">Prompt Recipes</a>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="index.html#get-started" class="primary-btn" style="padding: 0.5rem 1.2rem; border-radius: var(--radius); font-weight: 700; text-decoration: none;">Get Started</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding: 2rem 2rem 1.5rem 2rem; margin: 0;">
+  <h1>Prompt Recipes<br>
+    <span style="font-size: 0.62em; font-weight: 500; color: var(--text-light);">Copy-paste prompts that build production-ready microservices. No IDE required.</span>
+  </h1>
+  <p style="max-width: 820px; margin: 0.8rem auto 1.5rem auto; font-size: 1.1rem; color: var(--text-light); line-height: 1.75;">
+    Each recipe is a <strong style="color:var(--text-dark);">complete, copy-paste prompt</strong> for a real-world microservice.
+    <strong style="color:var(--text-dark);">Step 1</strong>: generate the scaffold with the CamelBee generator, in its web UI or via MCP —
+    routes, tests, Docker, all passing on day one.
+    <strong style="color:var(--text-dark);">Step 2</strong>: paste the recipe into Claude Code, Cursor, Codex, or any AI tool —
+    get a production-ready service with your domain, your tests, and your business logic.
+  </p>
+  <div class="buttons" style="margin-bottom: 0.5rem;">
+    <a href="#recipes" class="primary-btn">Browse Recipes</a>
+    <a href="index.html#get-started" class="secondary-btn">Start the Generator</a>
+  </div>
+</section>
+
+<!-- TWO-STEP EXPLAINER -->
+<section style="padding: 1.5rem 5% 2.5rem 5%;">
+  <div class="two-step-grid">
+    <div class="two-step-item" style="border-top: 3px solid var(--primary-color);">
+      <h3>Step 1 — Generate the scaffold</h3>
+      <p><a href="index.html#get-started" style="font-weight: 700; color: var(--primary-color);">Start the generator</a> with one Docker command. Then use its web UI at <code>http://localhost:8090</code>, or tell your AI tool to call the <a href="index.html#mcp-setup" style="font-weight: 700; color: var(--primary-color);">CamelBee MCP Server</a> (first time? configure your AI tool's MCP connection — instructions there). Pick framework, interfaces, and backends. A complete Maven project lands in your workspace — routes, tests, Docker, embedded debugger, all wired and passing. <strong>If you used the web UI, extract the downloaded zip into an empty folder, then open your AI tool in that folder.</strong></p>
+    </div>
+    <div class="two-step-arrow">→</div>
+    <div class="two-step-item" style="border-top: 3px solid var(--accent-green);">
+      <h3>Step 2 — Paste the recipe</h3>
+      <p>Copy a recipe and paste it into your AI tool. It reads the architecture from CLAUDE.md and .claude/ in the generated project, replaces the Order domain with your domain, implements business logic, runs all three test levels, and reports done.</p>
+    </div>
+  </div>
+
+  <!-- Workspace tip: AI assistants load project rules from the launch directory -->
+  <div style="max-width: 980px; margin: 1.25rem auto 0; padding: 0.9rem 1.1rem; background: #fff8e1; border-left: 4px solid var(--accent-amber); border-radius: 6px; color: var(--text-dark); font-size: 0.95rem; line-height: 1.5;">
+    💡 <strong>After generation:</strong> <code>cd</code> into the new project folder and open your AI assistant from there. Claude Code, Cursor, OpenCode, Codex, and Copilot all load their project rules from the working directory at launch.
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="recipes">
+  <span>Filter:</span>
+  <button class="filter-btn active" onclick="filterRecipes('all', this)">All (22)</button>
+  <button class="filter-btn" onclick="filterRecipes('springboot', this)">Spring Boot (11)</button>
+  <button class="filter-btn" onclick="filterRecipes('quarkus', this)">Quarkus (11)</button>
+</div>
+
+<!-- RECIPE GRID -->
+<div class="recipe-grid">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 1 — Product Catalog MCP Server
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-product-catalog" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus + Native</span>
+        <span class="badge badge-iface">Interfaces: MCP · REST</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>Product Catalog MCP Server</h2>
+    <p class="recipe-tagline">An AI-callable product catalog exposing three MCP tools — listProducts, searchProducts, getProduct — with every tool call audit-logged to PostgreSQL. Compiles to a native executable for serverless deployment.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>3 MCP tools callable directly by AI agents</li>
+          <li>Product search with category, price range, and stock filters</li>
+          <li>AuditLog JPA entity — every tool call persisted with userId, toolName, params, status</li>
+          <li>Unit + integration + black-box tests (24 total, all passing)</li>
+          <li>Quarkus native build — ~50ms startup, serverless-ready</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>MCP</code> <code>REST</code><br>
+          Backends: <code>REST</code> <code>JPA</code> &nbsp;·&nbsp; Operations: <code>List</code> · <code>Create</code> · <code>Get</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called product-catalog-mcp (group io.camelbee, service productcatalog). It should expose both an MCP interface and a REST API for listing, creating, and getting products. Backends: an external REST API (list, create, and get) and PostgreSQL via JPA (list, create, and get). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-product-catalog', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-product-catalog', this)">Show Full Prompt ▼</button>
+      <a href="https://github.com/camelbee/camelbee-examples/tree/main/mcp-servers/product-catalog-mcp"
+         class="btn-link" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      <a href="https://medium.com/@egekaraosmanoglu/guardrailing-claude-code-to-build-production-ready-mcp-servers-e3b844ea2587"
+         class="btn-link" target="_blank" rel="noopener noreferrer">Walkthrough →</a>
+    </div>
+
+    <div class="prompt-block" id="block-product-catalog" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-product-catalog', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-product-catalog">I need to transform this generated microservice into a Product Catalog
+MCP server with audit logging. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with Product catalog domain
+- Product has: id, name, description, category, price, currency,
+  inStock (boolean), imageUrl
+- Products API supports pagination: page, pageSize, totalPages,
+  totalItems
+- Add a ProductSearchCriteria: query (text search), category filter,
+  minPrice, maxPrice, inStock filter
+
+AUDIT LOGGING:
+- Create an AuditLog entity for JPA: id (auto-generated),
+  userId (string), toolName (string), parameters (JSON string),
+  timestamp (Instant), responseStatus (SUCCESS/FAILURE)
+- Every MCP tool call should be audit-logged to PostgreSQL
+  before returning the response
+- The userId comes from the MCP call metadata
+
+MCP TOOLS TO EXPOSE:
+- listProducts: paginated product listing (page, pageSize params)
+- searchProducts: filtered search (query, category, minPrice,
+  maxPrice, inStock, page, pageSize)
+- getProduct: single product by ID
+
+REST BACKEND:
+- GET /products?page={page}&pageSize={pageSize}
+- GET /products/search?query={q}&category={cat}&minPrice={min}&maxPrice={max}&inStock={bool}&page={page}&pageSize={pageSize}
+- GET /products/{id}
+
+FLOW FOR EACH OPERATION:
+1. MCP consumer receives tool call
+2. Central route orchestrates:
+   a. Call REST backend to get product data
+   b. Call JPA backend to write audit log
+3. Return product data to the AI agent
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Update the OpenAPI spec if needed
+- Add new model classes to ReflectionConfig.java for native build
+- Update application.yml with any new configuration
+- Update Docker Compose files if needed
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 2 — Currency Exchange Rate Service
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-exchange-rate" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: REST</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL) · Cache (Redis)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>Currency Exchange Rate Service</h2>
+    <p class="recipe-tagline">A REST service that fetches live exchange rates with Redis cache-aside (60s TTL), persists every provider call to PostgreSQL, and exposes a paginated rate history endpoint. Both cache paths are visible as distinct routes in the CamelBee debugger.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Cache-aside routing: Redis hit skips provider entirely, miss fetches and writes cache</li>
+          <li>RateSource enum (CACHE / PROVIDER) surfaced in every response</li>
+          <li>Flyway migration for rate history table + paginated history endpoint</li>
+          <li>ISO 4217 input validation — 400 on missing or malformed currency codes</li>
+          <li>WireMock stubs for USD→EUR, USD→GBP, EUR→GBP + 503 error scenario</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>REST</code> (JSON) ops: <code>List · Get</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>Get</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>List</code><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Redis cache-aside is implemented inline in the central route — not a formal CamelBee backend.</span>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called exchange-rate-service (group io.finance, service exchangerate). It needs a REST API for fetching and listing exchange rates. Backends: an external REST rate provider (get only — called on cache miss) and PostgreSQL via JPA (list only — for querying rate history). The Redis cache-aside and persistence writes are implemented as inline logic in the central route, not as formal CamelBee backend endpoints. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-exchange-rate', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-exchange-rate', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-exchange-rate" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-exchange-rate', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-exchange-rate">I need to transform this generated microservice into a Currency
+Exchange Rate service. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with Exchange Rate domain
+- ExchangeRate has: from (String, ISO 4217), to (String, ISO 4217),
+  rate (BigDecimal, 6 decimal places), provider (String),
+  fetchedAt (Instant), cachedUntil (Instant, fetchedAt + 60s),
+  source (RateSource enum: CACHE, PROVIDER)
+- ExchangeRateRequest (REST backend query params): from, to
+- ExchangeRateResponse (REST backend response body):
+  from, to, rate, provider, timestamp (Instant)
+
+REST INTERFACE (replace order-api.yaml):
+- GET /exchange-rates?from=USD&to=EUR
+- 200: ExchangeRate (full model including source field)
+- 400: { error: "Invalid or missing currency code" }
+        (when from or to is blank / not 3 uppercase letters)
+- 502: { error: "Exchange rate provider unavailable" }
+        (when REST backend returns non-200)
+
+POSTGRESQL / JPA PERSISTENCE BACKEND:
+- Entity: RateRecord — id (Long, auto), fromCurrency, toCurrency,
+  rate (BigDecimal), provider (String), fetchedAt (Instant)
+- Flyway migration V1__Create_rate_records.sql
+- Write on every PROVIDER call (cache miss): persist the freshly fetched rate
+- Read via separate ListOrders route: GET /exchange-rates/history?from=USD&to=EUR&page=0&size=20
+  returns List<RateRecord> newest first, paginated
+- Response headers: X-Total-Count, X-Page, X-Page-Size
+
+REST BACKEND — Exchange Rate Provider API (WireMock):
+- GET http://exchange-rate-provider/rates?from={from}&to={to}
+- WireMock stubs:
+  1. USD to EUR: { rate: 0.921450, provider: "open-exchange-rates" }
+  2. USD to GBP: { rate: 0.788320, provider: "open-exchange-rates" }
+  3. EUR to GBP: { rate: 0.855700, provider: "open-exchange-rates" }
+  4. Error scenario: HTTP 503
+
+REDIS CACHE BACKEND:
+- Cache key: {from}:{to} (e.g. "USD:EUR")
+- Cache value: full ExchangeRate JSON, TTL: 60 seconds
+
+FLOW FOR GET-RATE OPERATION:
+1. REST consumer receives GET /exchange-rates?from=USD&to=EUR
+2. Central route checks Redis for key {from}:{to}:
+   a. CACHE HIT:  set source = CACHE, return cached ExchangeRate
+      (skip REST backend call entirely)
+   b. CACHE MISS: call REST backend GET /rates?from={from}&to={to},
+      map response, set source = PROVIDER,
+      fetchedAt = now(), cachedUntil = now() + 60s,
+      write to Redis with TTL 60s,
+      persist RateRecord to PostgreSQL via JPA producer route,
+      return ExchangeRate
+3. Both branches must be distinct Camel choice/when paths so they
+   are visible as separate routes in the CamelBee route topology
+
+FLOW FOR HISTORY OPERATION:
+1. REST consumer receives GET /exchange-rates/history?from=USD&to=EUR
+2. Central route calls JPA producer — query RateRecord by
+   fromCurrency + toCurrency ORDER BY fetchedAt DESC, paginated
+3. Return JSON array with X-Total-Count, X-Page, X-Page-Size headers
+
+After making all changes:
+- Replace the entire Order/Purchase domain — models, mappers,
+  routes, tests, OpenAPI spec, WireMock stubs
+- Implement cache-aside using Camel choice/when with two distinct
+  visible branches (CACHE path and PROVIDER path)
+- Add Flyway migration V1__Create_rate_records.sql
+- Input validation: reject from/to that is not exactly 3 uppercase
+  letters with HTTP 400
+- Update application.yml with Redis config, JPA/datasource config,
+  and provider base URL pointing to WireMock
+- Make sure all unit tests, integration and black-box tests pass
+- Update Docker Compose if needed (PostgreSQL + Redis services)
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 3 — Loan Application Processing
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-loan-application" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: REST · Kafka</span>
+        <span class="badge badge-backend">Backends: Kafka (AVRO) · JPA · REST</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>Loan Application Processing Service</h2>
+    <p class="recipe-tagline">A full async processing pipeline: REST accepts submissions and answers immediately, Kafka drives the processing, and a credit bureau REST API makes the decision via three-path content-based routing.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>REST API accepting loan submissions, answering 202 RECEIVED without waiting for the decision</li>
+          <li>Kafka consumer driving async processing (submitted → processed topic) — AVRO format with Apicurio Schema Registry</li>
+          <li>3-path routing: auto-approve (low risk), auto-reject (very low score), credit bureau assessment (all other cases)</li>
+          <li>Status lifecycle in PostgreSQL: RECEIVED on submit, final decision and risk score written back after processing</li>
+          <li>WireMock stubs for credit bureau approval, high-risk, and 503 error scenarios</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>REST</code> (JSON) ops: <code>Create · Get · List</code> &nbsp;·&nbsp; <code>KAFKA</code> (AVRO · Schema Registry) ops: <code>Update</code><br>
+          Backends: <code>KAFKA</code> (AVRO · Schema Registry) ops: <code>Create · Update</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Create · Get · List · Update</code> &nbsp;·&nbsp; <code>REST</code> (JSON) ops: <code>Update</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called loan-application-service (group io.fintech, service loanapplication). It needs a REST API for submitting (create), getting, and listing loan applications, plus a Kafka consumer using AVRO with Apicurio Schema Registry that processes submitted events (update). Backends: a Kafka producer using AVRO with Schema Registry (create and update events), PostgreSQL via JPA (create, get, list, and update), and an external REST backend for credit assessment calls (update only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-loan-application', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-loan-application', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-loan-application" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool (empty directory)</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-loan-application', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-loan-application">I need to transform this generated microservice into a Loan Application
+Processing Service. Replace the entire Order/Purchase domain with the
+Loan Application domain below. Do not deviate from field names, topic
+names, endpoint paths, table names, or routing logic specified here.
+
+DOMAIN MODELS
+
+LoanApplication  (API + domain model)
+  applicationId       String           UUID, generated on submit
+  applicantId         String           provided by caller
+  applicantName       String
+  applicantEmail      String
+  requestedAmount     BigDecimal
+  purpose             LoanPurpose      enum: HOME_PURCHASE, CAR_LOAN,
+                                             PERSONAL, BUSINESS,
+                                             EDUCATION, DEBT_CONSOLIDATION
+  termMonths          Integer          one of: 12, 24, 36, 48, 60
+  monthlyIncome       BigDecimal
+  creditScore         Integer          range 300-850
+  employmentStatus    EmploymentStatus enum: EMPLOYED, SELF_EMPLOYED,
+                                             UNEMPLOYED, RETIRED
+  status              ApplicationStatus enum: RECEIVED, APPROVED,
+                                              REJECTED, PENDING_REVIEW
+  riskScore           Integer          nullable, set after processing
+  decisionReason      String           nullable, set after processing
+  submittedAt         Instant          set on submit
+  processedAt         Instant          nullable, set on processing
+
+LoanApplicationSubmittedEvent  (Kafka AVRO — loan-applications.submitted)
+  applicationId, applicantId, applicantName, applicantEmail,
+  requestedAmount, purpose, termMonths, monthlyIncome,
+  creditScore, employmentStatus, submittedAt
+
+LoanApplicationProcessedEvent  (Kafka AVRO — loan-applications.processed)
+  applicationId, applicantId, decision (ApplicationStatus),
+  riskScore, reason, processedAt
+
+CreditAssessmentRequest  (REST backend request body)
+  applicantId, requestedAmount, creditScore,
+  monthlyIncome, employmentStatus
+
+CreditAssessmentResult  (REST backend response body)
+  assessmentId            String
+  approved                boolean
+  riskScore               Integer    0-100, lower = lower risk
+  reason                  String
+  recommendedMaxAmount    BigDecimal
+
+REST INTERFACE  (replace order-api.yaml entirely)
+
+POST   /loan-applications
+  Body:     LoanApplication (exclude: applicationId, status, riskScore,
+                             decisionReason, submittedAt, processedAt)
+  Response 202: { applicationId, status: "RECEIVED", submittedAt }
+
+GET    /loan-applications/{applicationId}
+  Response 200: full LoanApplication
+
+GET    /loan-applications?status=PENDING_REVIEW&page=0&pageSize=10
+  Response 200: { applications: LoanApplication[], totalItems, page, pageSize }
+
+KAFKA TOPICS  (AVRO format — Apicurio Schema Registry)
+
+loan-applications.submitted   Kafka producer publishes LoanApplicationSubmittedEvent (AVRO) — CreateOrder
+loan-applications.processed   Kafka producer publishes LoanApplicationProcessedEvent (AVRO) — UpdateOrder
+Kafka consumer listens on loan-applications.submitted (AVRO) and triggers UpdateOrder
+Schema Registry URL: http://schema-registry:8081 (configure in application.yml)
+
+REST BACKEND — Credit Bureau API  (WireMock)
+
+POST  http://credit-bureau-api/credit-assessments
+  Request:  CreditAssessmentRequest
+  Response: CreditAssessmentResult
+
+WireMock stubs:
+  1. Standard approval (creditScore >= 650, amount <= 50000)
+       approved: true, riskScore: 25, reason: "Credit profile acceptable"
+  2. High-risk (creditScore 500-649)
+       approved: false, riskScore: 72,
+       reason: "Credit score below threshold — manual review required"
+  3. Error scenario: HTTP 503
+
+DATABASE  (table: LOAN_APPLICATIONS)
+
+  id                BIGINT        PK, auto-generated
+  application_id    VARCHAR(36)   unique, UUID
+  applicant_id      VARCHAR(100)
+  applicant_name    VARCHAR(200)
+  applicant_email   VARCHAR(200)
+  requested_amount  DECIMAL(15,2)
+  purpose           VARCHAR(50)
+  term_months       INT
+  monthly_income    DECIMAL(15,2)
+  credit_score      INT
+  employment_status VARCHAR(50)
+  status            VARCHAR(20)
+  risk_score        INT           nullable
+  decision_reason   VARCHAR(500)  nullable
+  submitted_at      TIMESTAMP
+  processed_at      TIMESTAMP     nullable
+
+Flyway migration: V1__create_loan_applications.sql
+
+PROCESSING LOGIC  (central UpdateOrder route — three paths via Camel choice/when)
+
+PATH 1 — AUTO-APPROVE  (no REST call needed)
+  Condition: requestedAmount <= 5000 AND creditScore >= 700
+  status = APPROVED, riskScore = 10
+  decisionReason = "Auto-approved: low-risk application"
+  → JPA: save APPROVED
+  → Kafka: publish LoanApplicationProcessedEvent to loan-applications.processed
+
+PATH 2 — AUTO-REJECT  (no REST call needed)
+  Condition: creditScore < 500
+  status = REJECTED, riskScore = 95
+  decisionReason = "Auto-rejected: credit score below minimum threshold"
+  → JPA: save REJECTED
+  → Kafka: publish LoanApplicationProcessedEvent
+
+PATH 3 — CREDIT BUREAU ASSESSMENT  (all other cases)
+  → call REST backend POST /credit-assessments
+  → if approved == true:
+       status = APPROVED, riskScore from response, decisionReason from response
+  → if approved == false:
+       status = PENDING_REVIEW, riskScore from response,
+       decisionReason = response.reason + " — queued for manual review"
+  → JPA: save resolved status
+  → Kafka: publish LoanApplicationProcessedEvent
+
+SUBMIT FLOW  (central CreateOrder route — triggered by REST POST)
+  → generate applicationId (UUID)
+  → set status = RECEIVED, submittedAt = now()
+  → JPA: save with status RECEIVED
+  → Kafka: publish LoanApplicationSubmittedEvent to loan-applications.submitted
+  → return { applicationId, status: RECEIVED, submittedAt }
+
+INSTRUCTIONS
+
+1. Replace the entire Order/Purchase domain — models, mappers, routes,
+   tests, OpenAPI spec, Kafka topic names, WireMock stubs,
+   test data files, Flyway migration.
+
+2. Implement three-path content-based routing in central UpdateOrder
+   exactly as specified using Camel choice/when/otherwise.
+
+3. Update application.yml with Kafka topic names and the AVRO Schema
+   Registry URL (http://schema-registry:8081).
+
+4. Add Apicurio Schema Registry service to Docker Compose and TestContainers setup.
+
+5. Update WireMock stubs for the Credit Bureau API contract.
+
+6. After all changes run unit tests, integration tests, and
+   black-box tests. All must pass.
+
+Follow all patterns in CLAUDE.md and .claude/ exactly.</code></pre>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 4 — Order Management API
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-order-management" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus + Native</span>
+        <span class="badge badge-iface">Interface: REST</span>
+        <span class="badge badge-backend">Backends: JPA (PostgreSQL) · Kafka · Cache (Caffeine)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>Order Management API</h2>
+    <p class="recipe-tagline">A full-CRUD order API backed by PostgreSQL, with every write event published to Kafka and hot reads served from an in-process Caffeine cache. All three CamelBee route layers are exercised by all 7 operations.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Full CRUD API — all 7 operations (list, create, batch-create, get, replace, update, delete)</li>
+          <li>Kafka event published on every state-changing write (CreateOrder, ReplaceOrder, UpdateOrder, DeleteOrder)</li>
+          <li>Caffeine cache-aside for GetOrder — cache hit skips JPA entirely</li>
+          <li>Flyway migration for orders + order_items tables with optimistic locking</li>
+          <li>Unit + integration + black-box tests for all 7 operations</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interface: <code>REST</code> (JSON) ops: all 7<br>
+          Backends: <code>JPA</code> (PostgreSQL) ops: all 7 &nbsp;·&nbsp; <code>KAFKA</code> (JSON) ops: <code>Create · BatchCreate · Replace · Update · Delete</code> &nbsp;·&nbsp; <code>CACHE</code> (Caffeine) ops: <code>Create · BatchCreate · Replace · Update · Delete</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called order-management (group io.commerce, service ordermanagement). It needs a REST API supporting all 7 operations: list, create, batch create, get, replace, update, and delete. Backends: PostgreSQL via JPA for all 7 operations, Kafka for event publishing on all write operations (create, batch-create, replace, update, and delete), and an in-process Caffeine cache for all write operations (create, batch-create, replace, update, and delete) — cache reads for get are inline in the central route. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-order-management', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-order-management', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-order-management" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-order-management', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-order-management">I need to transform this generated microservice into a full Order
+Management API. Here's what I need:
+
+DOMAIN:
+- Keep the Order/Purchase domain but flesh it out properly
+- Order has: orderId (UUID), customerId, customerEmail,
+  status (OrderStatus enum: PENDING, CONFIRMED, SHIPPED, DELIVERED,
+  CANCELLED), items (List&lt;OrderItem&gt;), subtotal (BigDecimal),
+  tax (BigDecimal), total (BigDecimal), shippingAddress (Address),
+  createdAt (Instant), updatedAt (Instant), version (Long)
+- OrderItem has: productId, productName, quantity (int),
+  unitPrice (BigDecimal), lineTotal (BigDecimal)
+- Address has: street, city, state, postalCode, country
+- OrderEvent (Kafka): orderId, customerId, status, total,
+  eventType (CREATED, UPDATED, DELETED), occurredAt (Instant)
+- OrderPage: orders (List&lt;Order&gt;), totalItems, page, pageSize
+
+REST INTERFACE (replace order-api.yaml):
+- POST   /orders              — create single order (201 + orderId)
+- POST   /orders/batch        — batch create (201 + list of orderIds)
+- GET    /orders?page=0&amp;pageSize=20&amp;status=PENDING
+- GET    /orders/{orderId}
+- PUT    /orders/{orderId}    — replace entire order
+- PATCH  /orders/{orderId}    — partial update (status, shippingAddress)
+- DELETE /orders/{orderId}    — 204
+
+JPA BACKEND (tables: ORDERS + ORDER_ITEMS):
+- orders: order_id VARCHAR(36) PK, customer_id, customer_email,
+  status, subtotal, tax, total, shipping_street, shipping_city,
+  shipping_state, shipping_postal, shipping_country,
+  created_at TIMESTAMP, updated_at TIMESTAMP, version BIGINT
+- order_items: id BIGINT PK auto, order_id FK, product_id,
+  product_name, quantity INT, unit_price, line_total DECIMAL(12,2)
+- Flyway migration: V1__create_orders.sql
+- All 7 operations; on update use version column for optimistic locking
+
+KAFKA BACKEND (topic: order-events):
+- Key: orderId
+- Publish OrderEvent on CreateOrder (CREATED), ReplaceOrder/UpdateOrder (UPDATED), DeleteOrder (DELETED)
+
+CAFFEINE CACHE BACKEND:
+- Key: orderId, TTL: 10 minutes
+- GetOrder (cache-aside, two distinct Camel choice/when paths):
+    CACHE HIT:  return from Caffeine (skip JPA)
+    CACHE MISS: JPA fetch → write Caffeine → return
+- Invalidate (evict) on ReplaceOrder, UpdateOrder, DeleteOrder
+
+FLOW:
+- CreateOrder:       validate → JPA save → Kafka CREATED → return 201
+- BatchCreateOrders: validate each → JPA batch save → Kafka CREATED per order
+- GetOrder:          Caffeine choice/when → hit: cached / miss: JPA + cache write
+- ReplaceOrder/UpdateOrder: JPA update → Caffeine evict → Kafka UPDATED → return 200
+- DeleteOrder:       JPA delete → Caffeine evict → Kafka DELETED → return 204
+- ListOrders:        JPA paginated query with optional status filter
+
+After making all changes:
+- Implement Caffeine cache-aside for GetOrder as two distinct choice/when paths
+- Add Flyway migrations for both tables
+- Update application.yml with Kafka topic and datasource config
+- Update Docker Compose (PostgreSQL + Kafka)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 5 — IoT Sensor Data Ingestion
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-iot-sensor" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interfaces: MQTT · REST</span>
+        <span class="badge badge-backend">Backends: Kafka · MongoDB</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>IoT Sensor Data Ingestion</h2>
+    <p class="recipe-tagline">MQTT messages from IoT sensors land in a Kafka topic and are persisted to MongoDB. A REST API lets consumers query sensor readings by device ID with time-range filtering. The canonical Camel protocol-bridging pattern.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>MQTT consumer ingesting JSON sensor readings from any broker (Mosquitto)</li>
+          <li>Kafka publisher — each reading forwarded to sensor-readings topic</li>
+          <li>MongoDB persistence — readings stored with TTL index (30-day retention)</li>
+          <li>REST query API — list readings by deviceId with optional time-range filter</li>
+          <li>Integration tests using TestContainers (Mosquitto, Kafka, MongoDB)</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>MQTT</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>REST</code> (JSON) ops: <code>List · Get</code><br>
+          Backends: <code>KAFKA</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>MONGODB</code> ops: <code>Create · List · Get</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called sensor-ingestion (group io.iot, service sensoringestion). It should subscribe to an MQTT topic to ingest sensor readings (create) and expose a REST API for listing and getting readings. Backends: Kafka for forwarding each sensor event (create only) and MongoDB for persistence (create, list, and get). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-iot-sensor', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-iot-sensor', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-iot-sensor" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-iot-sensor', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-iot-sensor">I need to transform this generated microservice into an IoT Sensor
+Data Ingestion service. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with SensorReading domain
+- SensorReading has: readingId (UUID, generated on ingestion),
+  deviceId (String), sensorType (SensorType enum: TEMPERATURE,
+  HUMIDITY, PRESSURE, CO2, MOTION, VIBRATION), value (Double),
+  unit (String), quality (ReadingQuality enum: GOOD, UNCERTAIN, BAD),
+  location (String, nullable), recordedAt (Instant — from device),
+  receivedAt (Instant — set by this service on ingestion)
+- SensorReadingPage (REST list response): readings (List&lt;SensorReading&gt;),
+  totalItems, page, pageSize, deviceId, from, to
+
+MQTT INTERFACE (topic: sensors/+/readings — wildcard):
+- Payload: JSON SensorReading (without readingId, receivedAt)
+- On receive: generate readingId (UUID), set receivedAt = now()
+- Single CreateOrder operation: ingest reading
+
+REST INTERFACE (replace order-api.yaml):
+- GET /sensor-readings?deviceId=device-001
+      &amp;from=2025-01-01T00:00:00Z&amp;to=2025-01-02T00:00:00Z
+      &amp;page=0&amp;pageSize=50
+  Response: SensorReadingPage
+- GET /sensor-readings/{readingId}
+  Response: SensorReading
+
+KAFKA BACKEND (topic: sensor-readings):
+- Key: deviceId
+- Publish full SensorReading JSON after every MQTT ingestion
+
+MONGODB BACKEND (collection: sensorReadings):
+- Index: { deviceId: 1, recordedAt: -1 }
+- TTL index: recordedAt expires after 30 days
+- CreateOrder: insert document
+- ListOrders: query by deviceId + optional time range (from/to), paginated
+- GetOrder: find by readingId
+
+MQTT INGEST FLOW (central CreateOrder route):
+1. MQTT consumer receives on sensors/{deviceId}/readings
+2. Parse JSON, generate readingId, set receivedAt = now()
+3. Call MongoDB CreateOrder backend → insert SensorReading
+4. Call Kafka CreateOrder backend → publish to sensor-readings topic
+5. Fire-and-forget — no HTTP response
+
+REST QUERY FLOW:
+- ListOrders: central → MongoDB ListOrders (paginated, deviceId + time range filter)
+- GetOrder: central → MongoDB GetOrder (by readingId)
+
+After making all changes:
+- Replace Order/Purchase domain with SensorReading domain
+- Configure MQTT consumer to subscribe to sensors/+/readings wildcard
+- Add MongoDB TTL index setup on startup
+- Update application.yml with MQTT broker URL, Kafka topic, MongoDB config
+- Update Docker Compose (Mosquitto MQTT broker, Kafka, MongoDB)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 6 — File-to-Database ETL Pipeline
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-file-etl" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interface: FILE (CSV)</span>
+        <span class="badge badge-backend">Backends: JPA (PostgreSQL) · Kafka</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>File-to-Database ETL Pipeline</h2>
+    <p class="recipe-tagline">CSV files dropped into an input folder are polled every 30 seconds, validated row by row, batch-inserted to PostgreSQL, and a completion event published to Kafka. Invalid rows go to a dead-letter file. Classic Apache Camel at its strongest.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>File poller — picks up CSV files, moves to archive on success or error folder on failure</li>
+          <li>Row-level validation — invalid rows written to a dead-letter .errors file</li>
+          <li>Batch JPA upsert — all valid rows persisted in a single transaction</li>
+          <li>Kafka completion event — fileName, rowCount, errorCount published after each batch</li>
+          <li>Integration tests with a real CSV fixture file and TestContainers</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interface: <code>FILE</code> (CSVJ) ops: <code>Create · BatchCreate</code><br>
+          Backends: <code>JPA</code> (PostgreSQL) ops: <code>Create · BatchCreate</code> &nbsp;·&nbsp; <code>KAFKA</code> (JSON) ops: <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called file-etl-pipeline (group io.etl, service fileetl). It should poll a directory for CSV files and process records individually (create) and in batches (batch-create). Backends: PostgreSQL via JPA for persistence (create and batch-create) and Kafka for publishing each ingested record (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-file-etl', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-file-etl', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-file-etl" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-file-etl', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-file-etl">I need to transform this generated microservice into a File-to-Database
+ETL Pipeline for employee records. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with Employee domain
+- Employee has: employeeId (String — from CSV), firstName, lastName,
+  email, department, jobTitle, salary (BigDecimal), hireDate (LocalDate),
+  status (EmployeeStatus enum: ACTIVE, INACTIVE, ON_LEAVE)
+- CSV columns (header row required):
+  employee_id,first_name,last_name,email,department,
+  job_title,salary,hire_date,status
+- FileProcessingResult (Kafka event): fileName, processedAt (Instant),
+  totalRows (int), successRows (int), errorRows (int),
+  batchStatus (BatchStatus enum: COMPLETED, PARTIAL, FAILED)
+
+FILE INTERFACE:
+- Poll directory: /data/input every 30 seconds
+- File pattern: *.csv
+- Move successfully processed files to: /data/archive/
+- Move failed files (unparseable) to: /data/error/
+
+JPA BACKEND (table: EMPLOYEES):
+- employee_id VARCHAR(50) PK
+- first_name, last_name, email, department, job_title VARCHAR
+- salary DECIMAL(12,2), hire_date DATE, status VARCHAR(20)
+- created_at TIMESTAMP, updated_at TIMESTAMP
+- Flyway migration: V1__create_employees.sql
+- On duplicate employee_id: UPDATE existing record (upsert)
+
+KAFKA BACKEND (topic: etl-file-results):
+- Key: fileName
+- Publish FileProcessingResult after each file is fully processed
+
+PROCESSING FLOW:
+1. File consumer picks up CSV file, reads into memory
+2. Validate header row — if missing required columns → move to /data/error/
+3. For each data row:
+   a. Validate: email format valid, salary &gt; 0, hireDate not in future,
+      status is valid enum value
+   b. Valid rows: collect into batch list
+   c. Invalid rows: append to /data/error/{fileName}.errors.txt
+      with row number and reason
+4. Batch-upsert all valid rows via JPA BatchCreateOrders backend (single transaction)
+5. Publish FileProcessingResult to Kafka
+6. Move file to /data/archive/
+
+After making all changes:
+- Replace Order/Purchase domain with Employee domain
+- Configure file consumer poll.period=30000 in application.yml
+- Set up /data/input, /data/archive, /data/error as Docker volume mounts
+- Add Flyway migration V1__create_employees.sql
+- Update application.yml with file paths, Kafka topic, datasource config
+- Update Docker Compose (PostgreSQL + Kafka + volume mounts)
+- Include a sample employees.csv fixture in src/test/resources
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 7 — GraphQL API with Redis Caching
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-graphql-cache" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interface: GraphQL</span>
+        <span class="badge badge-backend">Backends: REST · Cache (Redis)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>GraphQL API with Redis Caching</h2>
+    <p class="recipe-tagline">A GraphQL gateway that resolves product queries through a REST backend with Redis cache-aside (5-minute TTL). Cache hit and miss are distinct Camel route paths visible in the CamelBee debugger. Mutations bypass cache and invalidate affected keys.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>GraphQL queries: products (paginated + filtered), product (by ID)</li>
+          <li>GraphQL mutations: createProduct, updateProduct, deleteProduct</li>
+          <li>Redis cache-aside for product(id) — 5-minute TTL, two distinct route paths</li>
+          <li>Cache invalidation on every mutation — evict by productId</li>
+          <li>WireMock stubs for all REST backend operations</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interface: <code>GRAPHQL</code> ops: <code>List · Create · Get · Update · Delete</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>List · Create · Get · Update · Delete</code> &nbsp;·&nbsp; <code>CACHE</code> (Redis) ops: <code>Create · Update · Delete</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called product-graphql (group io.catalog, service productgraphql). It needs a GraphQL API for listing, creating, getting, updating, and deleting products. Backends: an external REST API for all operations (list, create, get, update, and delete) and a Redis cache for write operations only (create on cache miss, update after mutation, and delete on eviction) — cache reads for get are done inline in the central route. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-graphql-cache', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-graphql-cache', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-graphql-cache" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-graphql-cache', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-graphql-cache">I need to transform this generated microservice into a GraphQL Product
+API with Redis caching. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with Product domain
+- Product has: productId (UUID), name, description, category,
+  price (BigDecimal), currency (String, ISO 4217), stock (Integer),
+  tags (List&lt;String&gt;), active (boolean),
+  createdAt (Instant), updatedAt (Instant)
+- ProductFilter: category, minPrice, maxPrice, active, tag
+- ProductPage: products (List&lt;Product&gt;), totalItems, page, pageSize
+
+GRAPHQL SCHEMA (replace order-api.yaml with GraphQL schema):
+Queries:
+  products(filter: ProductFilter, page: Int, pageSize: Int): ProductPage
+  product(productId: ID!): Product
+Mutations:
+  createProduct(input: CreateProductInput!): Product
+  updateProduct(productId: ID!, input: UpdateProductInput!): Product
+  deleteProduct(productId: ID!): Boolean
+
+REST BACKEND — Product Catalog (WireMock):
+- GET  /products?category={cat}&amp;page={p}&amp;pageSize={ps} → ProductPage
+- GET  /products/{productId} → Product
+- POST /products → Product
+- PUT  /products/{productId} → Product
+- DELETE /products/{productId} → 204
+WireMock stubs:
+  1. GET /products → 3 sample products
+  2. GET /products/{id} → single product or 404
+  3. POST, PUT → created/updated product
+  4. DELETE → 204
+
+REDIS CACHE BACKEND:
+- Key: product:{productId}
+- TTL: 5 minutes (300 seconds)
+- GetOrder (cache-aside, two distinct Camel choice/when paths):
+    CACHE HIT:  return from Redis (skip REST entirely)
+    CACHE MISS: call REST → write Redis → return
+- After UpdateOrder: overwrite Redis key product:{productId}
+- After DeleteOrder: delete Redis key product:{productId}
+
+FLOW:
+- ListOrders: GraphQL → central → REST ListOrders (no caching on list queries)
+- GetOrder: central → Redis choice/when → hit: cached / miss: REST + cache write
+- CreateOrder: central → REST POST → return Product
+- UpdateOrder: central → REST PUT → Redis overwrite → return Product
+- DeleteOrder: central → REST DELETE → Redis evict → return true
+
+After making all changes:
+- Replace Order/Purchase domain with Product domain
+- Implement GetOrder cache-aside as two distinct Camel choice/when paths
+- Update application.yml with Redis config and REST backend base URL
+- Update Docker Compose (Redis + WireMock)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 8 — Event-Driven Inventory Sync
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-inventory-sync" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: REST · Kafka</span>
+        <span class="badge badge-backend">Backends: REST · MongoDB · AWS SNS</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>Event-Driven Inventory Sync</h2>
+    <p class="recipe-tagline">A REST API accepts inventory updates and writes to MongoDB. Every change publishes a Kafka event, and a Kafka consumer drives cross-system sync — calling a warehouse REST API and sending an SNS notification on completion or failure.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>REST API for inventory CRUD — create, list, get, update, delete backed by MongoDB</li>
+          <li>Kafka event published on every write (CreateOrder, UpdateOrder, DeleteOrder)</li>
+          <li>Kafka consumer driving warehouse sync via REST API call</li>
+          <li>SNS notification on sync success and failure</li>
+          <li>WireMock for warehouse API + LocalStack for Kafka and SNS</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>REST</code> (JSON) ops: <code>List · Create · Get · Update · Delete</code> &nbsp;·&nbsp; <code>KAFKA</code> (JSON) ops: <code>Update</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>MONGODB</code> ops: <code>List · Create · Get · Update · Delete</code> &nbsp;·&nbsp; <code>AWSSNS</code> (JSON) ops: <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called inventory-sync (group io.warehouse, service inventorysync). It needs a REST API for full inventory CRUD (list, create, get, update, delete) and a Kafka consumer for incoming stock update events (update). Backends: an external REST backend for dispatching warehouse sync calls (create only), MongoDB for all persistence operations (list, create, get, update, and delete), and AWS SNS for sync notifications (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-inventory-sync', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-inventory-sync', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-inventory-sync" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-inventory-sync', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-inventory-sync">I need to transform this generated microservice into an Event-Driven
+Inventory Sync service. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with InventoryItem domain
+- InventoryItem has: itemId (UUID), sku (String, unique), name,
+  description, category, quantity (Integer), reservedQuantity (Integer),
+  reorderPoint (Integer), warehouseId (String), location (String),
+  unitCost (BigDecimal), lastSyncedAt (Instant, nullable),
+  updatedAt (Instant)
+- InventoryEvent (Kafka): itemId, sku, warehouseId,
+  eventType (CREATED, UPDATED, DELETED), quantity, updatedAt
+- SyncResult (SNS payload): itemId, sku, syncStatus (SYNCED, SYNC_FAILED),
+  warehouseConfirmation (String, nullable), syncedAt (Instant)
+
+REST INTERFACE (replace order-api.yaml):
+- POST   /inventory                               → 201
+- GET    /inventory?warehouseId=WH-001&amp;category=Electronics&amp;page=0&amp;pageSize=20
+- GET    /inventory/{itemId}
+- PATCH  /inventory/{itemId}  — update quantity, location, reorderPoint
+- DELETE /inventory/{itemId}  → 204
+
+MONGODB BACKEND (collection: inventoryItems):
+- Indexes: { sku: 1 } unique, { warehouseId: 1, category: 1 }
+- ListOrders: filter by warehouseId + category (both optional), paginated
+- CreateOrder/GetOrder/UpdateOrder/DeleteOrder: standard document operations
+
+KAFKA BACKEND (topic: inventory-events, key: warehouseId:itemId):
+- Publish InventoryEvent after CreateOrder (CREATED), UpdateOrder (UPDATED), DeleteOrder (DELETED)
+
+KAFKA CONSUMER INTERFACE (topic: inventory-events):
+- Receives InventoryEvent messages
+- Drives warehouse sync (UpdateOrder operation in central route)
+
+WAREHOUSE REST BACKEND (WireMock):
+POST /warehouse-api/sync
+  Body: { itemId, sku, quantity, warehouseId, operation }
+  Response: { confirmation, syncedAt }
+WireMock stubs:
+  1. Successful sync: 200 + confirmation string
+  2. Warehouse unavailable: 503
+
+AWS SNS BACKEND (topic ARN: inventory-sync-notifications):
+- Publish SyncResult after each sync attempt
+- SYNC_FAILED when warehouse returns 503
+
+FLOWS:
+REST CreateOrder:  MongoDB save → Kafka CREATED → return 201
+REST UpdateOrder:  MongoDB update → Kafka UPDATED → return 200
+REST DeleteOrder:  MongoDB delete → Kafka DELETED → return 204
+REST ListOrders/GetOrder: MongoDB query → return
+
+KAFKA CONSUMER UpdateOrder (sync flow):
+1. Receive InventoryEvent from inventory-events
+2. Call warehouse REST CreateOrder backend POST /warehouse-api/sync
+3. On 200: SNS publish SYNCED → MongoDB UpdateOrder: set lastSyncedAt
+4. On 503: SNS publish SYNC_FAILED (no MongoDB update)
+
+After making all changes:
+- Replace Order/Purchase domain with InventoryItem domain
+- Update application.yml with Kafka topics, MongoDB URI, SNS topic ARN
+- Update Docker Compose (Kafka, MongoDB, LocalStack for SNS, WireMock)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 9 — SOAP-to-REST Modernization Bridge
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-soap-rest" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interface: SOAP</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>SOAP-to-REST Modernization Bridge</h2>
+    <p class="recipe-tagline">Expose a WSDL-based SOAP interface for legacy clients while routing all calls to a modern REST backend. Every call is audit-logged to PostgreSQL. The canonical Apache Camel legacy-modernization pattern used by thousands of enterprises.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>SOAP interface with WSDL — legacy clients connect unchanged</li>
+          <li>Automatic XML ↔ JSON translation at the Camel mapper layer</li>
+          <li>Modern REST backend receives clean JSON for all 5 operations</li>
+          <li>PostgreSQL audit log — every SOAP call recorded with payload, latency, and outcome</li>
+          <li>Integration tests: SOAP client → bridge → WireMock REST backend</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interface: <code>SOAP</code> ops: <code>List · Create · Get · Update · Delete</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>List · Create · Get · Update · Delete</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called customer-soap-bridge (group io.legacy, service customersoapbridge). It exposes a SOAP endpoint for listing, creating, getting, updating, and deleting customers. Backends: an external REST API for all operations (list, create, get, update, and delete) and PostgreSQL via JPA for audit-logging each SOAP call (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-soap-rest', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-soap-rest', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-soap-rest" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-soap-rest', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-soap-rest">I need to transform this generated microservice into a SOAP-to-REST
+Modernization Bridge for a Customer service. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with Customer domain
+- Customer has: customerId (UUID), firstName, lastName, email,
+  phone, dateOfBirth (LocalDate), status (CustomerStatus enum:
+  ACTIVE, INACTIVE, SUSPENDED), tier (CustomerTier enum:
+  STANDARD, SILVER, GOLD, PLATINUM), createdAt (Instant), updatedAt (Instant)
+- CustomerList: customers (List&lt;Customer&gt;), totalItems, page, pageSize
+- AuditLog (JPA entity): id (Long PK auto), operation, customerId,
+  soapAction, requestPayload (String), responseStatus (SUCCESS/FAILURE),
+  latencyMs (Long), calledAt (Instant)
+
+SOAP INTERFACE (update the generated WSDL for Customer operations):
+  ListCustomers(page, pageSize, status filter) → CustomerList
+  CreateCustomer(firstName, lastName, email, phone, dateOfBirth, tier) → Customer
+  GetCustomer(customerId) → Customer
+  UpdateCustomer(customerId, status, tier, phone) → Customer
+  DeleteCustomer(customerId) → DeleteResponse { success, message }
+
+REST BACKEND — Customer Service (WireMock):
+- GET  /customers?page={p}&amp;pageSize={ps}&amp;status={s} → CustomerList (JSON)
+- POST /customers → Customer (JSON)
+- GET  /customers/{customerId} → Customer (JSON)
+- PATCH /customers/{customerId} → Customer (JSON)
+- DELETE /customers/{customerId} → 204
+WireMock stubs:
+  1. GET /customers → 2 sample customers
+  2. GET /customers/{id} → single customer or 404
+  3. POST, PATCH → created/updated customer
+  4. DELETE → 204
+
+JPA BACKEND (table: SOAP_AUDIT_LOG):
+- id BIGINT PK auto, operation VARCHAR(50), customer_id VARCHAR(36),
+  soap_action VARCHAR(200), request_payload TEXT,
+  response_status VARCHAR(20), latency_ms BIGINT, called_at TIMESTAMP
+- Flyway migration: V1__create_soap_audit_log.sql
+- CreateOrder: insert audit entry after every SOAP operation
+
+FLOW FOR EACH SOAP OPERATION:
+1. SOAP consumer receives XML request → record startTime
+2. Central route:
+   a. Map XML (JAXB) → domain object
+   b. Call REST backend with JSON
+   c. Map REST response → domain object
+   d. Write AuditLog to JPA (operation, customerId, soapAction,
+      requestPayload, responseStatus=SUCCESS/FAILURE,
+      latencyMs = System.currentTimeMillis() - startTime)
+3. Map domain → XML response → return to SOAP caller
+
+After making all changes:
+- Replace Order/Purchase domain with Customer domain
+- Update WSDL with Customer operations and types
+- Implement XML ↔ JSON mapping (JAXB ↔ domain ↔ REST DTOs)
+- Add Flyway migration V1__create_soap_audit_log.sql
+- Update application.yml with REST backend base URL and datasource
+- Update Docker Compose (PostgreSQL + WireMock)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 10 — S3 Document Processing Pipeline
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-s3-pipeline" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: AWS S3 · REST</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL) · AWS SNS</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>S3 Document Processing Pipeline</h2>
+    <p class="recipe-tagline">Documents uploaded to an S3 bucket are automatically ingested — a REST analysis service extracts metadata, results are persisted to PostgreSQL, and an SNS notification is sent on completion or failure. A REST API exposes the processing history.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>S3 consumer polling for new objects — processes each file exactly once</li>
+          <li>REST analysis backend — extracts pageCount, language, documentType</li>
+          <li>PostgreSQL persistence — full processing record per document</li>
+          <li>SNS notification on both success (COMPLETED) and failure (FAILED)</li>
+          <li>REST query API — paginated list and get by document ID</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>AWSS3</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>REST</code> (JSON) ops: <code>List · Get</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Create · List · Get</code> &nbsp;·&nbsp; <code>AWSSNS</code> (JSON) ops: <code>Create</code><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Status updates during processing are implemented as inline JPA calls, not a formal Update backend endpoint.</span>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called document-pipeline (group io.docs, service documentpipeline). It should poll an S3 bucket for new documents (create) and expose a REST API for listing and getting them. Backends: an external REST processor for each new document (create only), PostgreSQL via JPA for persistence and history (create, list, and get — status update writes are inline logic), and AWS SNS for upload notifications (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-s3-pipeline', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-s3-pipeline', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-s3-pipeline" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-s3-pipeline', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-s3-pipeline">I need to transform this generated microservice into an S3 Document
+Processing Pipeline. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with DocumentRecord domain
+- DocumentRecord has: documentId (UUID, generated on ingestion),
+  bucketName, s3Key, fileName, fileSize (Long), contentType,
+  status (ProcessingStatus enum: RECEIVED, PROCESSING, COMPLETED, FAILED),
+  pageCount (Integer, nullable), language (String, nullable),
+  documentType (DocumentType enum: PDF, WORD, EXCEL, IMAGE, UNKNOWN),
+  errorMessage (String, nullable),
+  receivedAt (Instant), processedAt (Instant, nullable)
+- DocumentPage: documents (List&lt;DocumentRecord&gt;), totalItems, page, pageSize
+- DocumentAnalysis (REST backend response): pageCount, language,
+  documentType, wordCount (Integer)
+- ProcessingNotification (SNS payload): documentId, s3Key, fileName,
+  status, processedAt, errorMessage
+
+AWS S3 INTERFACE:
+- Poll bucket: document-inbox
+- On each new object: trigger CreateOrder operation
+- After successful processing: copy object to document-processed/ prefix, delete original
+- After failed processing: copy object to document-failed/ prefix, delete original
+
+REST INTERFACE (replace order-api.yaml — query API only):
+- GET /documents?status=COMPLETED&amp;page=0&amp;pageSize=20 → DocumentPage
+- GET /documents/{documentId} → DocumentRecord
+
+REST BACKEND — Document Analysis Service (WireMock):
+POST /analyze
+  Body: { s3Key, bucketName, contentType }
+  Response: DocumentAnalysis
+WireMock stubs:
+  1. PDF: { pageCount: 12, language: "en", documentType: "PDF", wordCount: 3240 }
+  2. Image: { pageCount: 1, language: "n/a", documentType: "IMAGE", wordCount: 0 }
+  3. Failure: 422 { error: "Unsupported format" }
+
+JPA BACKEND (table: DOCUMENT_RECORDS):
+- document_id VARCHAR(36) PK, bucket_name, s3_key, file_name VARCHAR,
+  file_size BIGINT, content_type VARCHAR(100), status VARCHAR(20),
+  page_count INT nullable, language VARCHAR(10) nullable,
+  document_type VARCHAR(20), error_message VARCHAR(500) nullable,
+  received_at TIMESTAMP, processed_at TIMESTAMP nullable
+- Flyway migration: V1__create_document_records.sql
+- CreateOrder: insert with status=RECEIVED
+- UpdateOrder: update with analysis results and final status
+- ListOrders: paginated, optional status filter
+- GetOrder: find by documentId
+
+AWS SNS BACKEND (topic: document-processing-notifications):
+- Publish ProcessingNotification after processing completes or fails
+
+S3 PROCESSING FLOW (central CreateOrder route):
+1. S3 consumer picks up new object
+2. Generate documentId (UUID), set status=RECEIVED, receivedAt=now()
+3. JPA CreateOrder: save initial DocumentRecord
+4. Set status=PROCESSING → JPA UpdateOrder
+5. Call REST backend POST /analyze
+6. On 200 success:
+   - Map DocumentAnalysis into DocumentRecord
+   - status=COMPLETED, processedAt=now()
+   - JPA UpdateOrder: save final record → SNS: publish COMPLETED
+7. On failure (non-200):
+   - status=FAILED, errorMessage from response
+   - JPA UpdateOrder: save failed record → SNS: publish FAILED
+
+After making all changes:
+- Replace Order/Purchase domain with DocumentRecord
+- Update application.yml with S3 bucket, SNS ARN, REST backend URL,
+  datasource, LocalStack endpoint
+- Add Flyway migration V1__create_document_records.sql
+- Update Docker Compose (PostgreSQL, LocalStack for S3+SNS, WireMock)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 11 — Real-time WebSocket Notification Hub
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-websocket-hub" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interfaces: WebSocket · REST</span>
+        <span class="badge badge-backend">Backends: Kafka · Cache (Caffeine)</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>Real-time WebSocket Notification Hub</h2>
+    <p class="recipe-tagline">WebSocket clients subscribe to notification topics and receive messages in real time. A REST API publishes notifications that fan out to subscribers instantly, buffer to Kafka for durability, and cache the latest state per topic for late-joining clients.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>WebSocket endpoint — clients subscribe by topic, receive push notifications instantly</li>
+          <li>REST publish API — POST a notification, delivered to all subscribers in real time</li>
+          <li>Kafka producer — every notification durably buffered to a topic</li>
+          <li>Caffeine cache — latest notification per topic served to late-joining clients</li>
+          <li>REST management API — list notification history and get by ID</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>WEBSOCKET</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>REST</code> (JSON) ops: <code>List · Create · Get</code><br>
+          Backends: <code>KAFKA</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>CACHE</code> (Caffeine) ops: <code>Create</code> &nbsp;·&nbsp; <code>MOCK</code> ops: <code>List · Get</code><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">The Mock backend stubs for List and Get are replaced with inline Caffeine reads during domain transformation.</span>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called notification-hub (group io.notify, service notificationhub). It accepts notifications over WebSocket and exposes a REST API for listing, sending, and getting notifications. Backends: Kafka for durable event buffering (create only), an in-process Caffeine cache for storing the latest notification per topic (create only), and a Mock backend for the list and get query stubs — these will be replaced with inline Caffeine reads during domain transformation. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-websocket-hub', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-websocket-hub', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-websocket-hub" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-websocket-hub', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-websocket-hub">I need to transform this generated microservice into a Real-time
+WebSocket Notification Hub. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with Notification domain
+- Notification has: notificationId (UUID), topic (String),
+  title, message, severity (Severity enum: INFO, WARNING, ERROR, CRITICAL),
+  source (String — publishing system), publishedAt (Instant),
+  expiresAt (Instant, nullable)
+- NotificationPage: notifications (List&lt;Notification&gt;), totalItems, page, pageSize
+- WebSocketMessage: type ("NOTIFICATION"), payload (Notification)
+
+WEBSOCKET INTERFACE (endpoint: /notifications/ws/{topic}):
+- Clients connect to /notifications/ws/{topic} to subscribe to a topic
+- On connect: if Caffeine has a cached Notification for that topic,
+  push it immediately as the "last known state"
+- On new CreateOrder: push WebSocketMessage to all sessions subscribed to that topic
+- CreateOrder operation: handle notification push to WebSocket subscribers
+
+REST INTERFACE (replace order-api.yaml):
+- POST /notifications
+  Body: { topic, title, message, severity, source, expiresAt }
+  Response 201: full Notification with notificationId and publishedAt
+- GET  /notifications?topic=system&amp;severity=ERROR&amp;page=0&amp;pageSize=50
+- GET  /notifications/{notificationId}
+
+KAFKA BACKEND (topic: notifications, key: topic):
+- Publish full Notification JSON on every REST CreateOrder
+
+CAFFEINE CACHE BACKEND:
+- Key: topic (e.g. "system", "payments", "alerts")
+- Value: latest Notification for that topic, TTL: 1 hour
+- CreateOrder: write after Kafka publish (cache latest per topic)
+- GetOrder (by topic): read latest cached Notification for that topic
+
+REST PUBLISH FLOW (central CreateOrder route):
+1. REST consumer receives POST /notifications
+2. Generate notificationId (UUID), publishedAt = now()
+3. Kafka CreateOrder backend → publish to notifications topic
+4. Caffeine CreateOrder backend → cache as latest for topic
+5. WebSocket push → broadcast WebSocketMessage to all sessions
+   subscribed to that topic
+6. Return 201 + full Notification
+
+REST QUERY FLOW:
+- ListOrders: central → Caffeine (all cached topics, filter by severity)
+- GetOrder: central → Caffeine GetOrder (latest Notification by topic)
+
+WEBSOCKET ON-CONNECT FLOW:
+1. Client connects to /notifications/ws/{topic}
+2. Caffeine GetOrder backend: fetch latest for topic
+3. If found: push immediately as WebSocketMessage
+4. Register session in a ConcurrentHashMap keyed by topic
+   for future pushes
+
+After making all changes:
+- Replace Order/Purchase domain with Notification domain
+- Implement WebSocket session registry (in-memory ConcurrentHashMap)
+- Update application.yml with Kafka topic and Caffeine TTL config
+- Update Docker Compose (Kafka)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 12 — gRPC Microservice with JPA and Caching
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-grpc-jpa" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus + Native</span>
+        <span class="badge badge-iface">Interface: gRPC</span>
+        <span class="badge badge-backend">Backends: JPA (PostgreSQL) · Cache (Caffeine)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>gRPC Microservice with JPA and Caching</h2>
+    <p class="recipe-tagline">A high-performance gRPC service for user profile management backed by PostgreSQL and Caffeine cache. All 7 Protobuf operations compile to a native executable for sub-50ms startup — ideal for low-latency inter-service communication.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Full gRPC service from .proto definition — all 7 operations</li>
+          <li>PostgreSQL persistence via JPA for all write operations</li>
+          <li>Caffeine cache-aside for GetUserProfile — cache hit skips DB entirely</li>
+          <li>Flyway migration for user_profiles table</li>
+          <li>Quarkus native build — ~50ms startup, ideal for microservice mesh</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interface: <code>GRPC</code> ops: all 7<br>
+          Backends: <code>JPA</code> (PostgreSQL) ops: all 7 &nbsp;·&nbsp; <code>CACHE</code> (Caffeine) ops: <code>Create · BatchCreate · Replace · Update · Delete</code><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Cache reads for list and get are inline in the central route — not formal Cache backend endpoints.</span>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called user-profile-grpc (group io.identity, service userprofilegrpc). It should expose a gRPC service supporting all 7 operations for user profiles. Backends: PostgreSQL via JPA for all 7 operations and an in-process Caffeine cache for all write operations (create, batch-create, replace, update, and delete) — cache reads for get are done inline in the central route, not as a formal cache backend endpoint. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-grpc-jpa', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-grpc-jpa', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-grpc-jpa" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-grpc-jpa', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-grpc-jpa">I need to transform this generated microservice into a gRPC User
+Profile service backed by PostgreSQL and Caffeine. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with UserProfile domain
+- UserProfile has: userId (UUID), username (String, unique),
+  email (String, unique), displayName, avatarUrl (String, nullable),
+  bio (String, max 500 chars, nullable),
+  role (UserRole enum: USER, MODERATOR, ADMIN),
+  status (UserStatus enum: ACTIVE, SUSPENDED, DELETED),
+  preferences (Map&lt;String, String&gt; — stored as JSON in DB),
+  createdAt (Instant), updatedAt (Instant)
+- UserProfileList: profiles (List&lt;UserProfile&gt;), totalItems, page, pageSize
+
+PROTO DEFINITION (replace src/main/proto/*.proto):
+service UserProfileService {
+  rpc ListUserProfiles(ListUserProfilesRequest) returns (UserProfileList)
+  rpc CreateUserProfile(CreateUserProfileRequest) returns (UserProfile)
+  rpc BatchCreateUserProfiles(BatchCreateRequest) returns (BatchCreateResponse)
+  rpc GetUserProfile(GetUserProfileRequest) returns (UserProfile)
+  rpc ReplaceUserProfile(ReplaceUserProfileRequest) returns (UserProfile)
+  rpc UpdateUserProfile(UpdateUserProfileRequest) returns (UserProfile)
+  rpc DeleteUserProfile(DeleteUserProfileRequest) returns (DeleteResponse)
+}
+ListUserProfilesRequest: page, page_size, role (optional), status (optional)
+GetUserProfileRequest: user_id
+DeleteUserProfileRequest: user_id
+DeleteResponse: success (bool), message (string)
+BatchCreateRequest: repeated CreateUserProfileRequest profiles
+BatchCreateResponse: repeated UserProfile created, count (int32)
+
+JPA BACKEND (table: USER_PROFILES):
+- user_id VARCHAR(36) PK, username VARCHAR(50) unique not null,
+  email VARCHAR(200) unique not null, display_name VARCHAR(100),
+  avatar_url VARCHAR(500), bio VARCHAR(500), role VARCHAR(20),
+  status VARCHAR(20), preferences TEXT (JSON),
+  created_at TIMESTAMP, updated_at TIMESTAMP
+- Flyway migration: V1__create_user_profiles.sql
+- All 7 operations
+
+CAFFEINE CACHE BACKEND:
+- Key: userId, TTL: 15 minutes
+- GetOrder (cache-aside, two distinct Camel choice/when paths):
+    CACHE HIT:  return from Caffeine (skip JPA entirely)
+    CACHE MISS: JPA GetOrder → write Caffeine → return
+- CreateOrder/ReplaceOrder/UpdateOrder: write updated profile to Caffeine after JPA save
+- DeleteOrder: evict from Caffeine
+
+FLOW:
+- ListOrders:        JPA paginated query, optional role/status filter
+- CreateOrder:       JPA save → Caffeine write → return
+- BatchCreateOrders: JPA batch save → Caffeine write all
+- GetOrder:          Caffeine choice/when (two paths) → hit: cached / miss: JPA + cache
+- ReplaceOrder:      JPA replace → Caffeine write → return
+- UpdateOrder:       JPA partial update → Caffeine write → return
+- DeleteOrder:       JPA delete → Caffeine evict → return DeleteResponse(success=true)
+
+After making all changes:
+- Replace Order/Purchase domain with UserProfile domain
+- Update .proto file with UserProfileService above
+- Run ./mvnw generate-sources to regenerate gRPC stubs
+- Implement GetOrder cache-aside as two distinct Camel choice/when paths
+- Add UserProfile classes to ReflectionConfig.java for native build
+- Add Flyway migration V1__create_user_profiles.sql
+- Update application.yml with datasource and Caffeine TTL config
+- Update Docker Compose (PostgreSQL)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 13 — RabbitMQ Work Queue Processor
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-rabbitmq-processor" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interface: RabbitMQ</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>RabbitMQ Work Queue Processor</h2>
+    <p class="recipe-tagline">A durable work-queue consumer that pulls tasks from RabbitMQ with manual acknowledgement, processes each through a REST API, and persists the outcome to PostgreSQL. Failed tasks are requeued with exponential backoff via a dead-letter exchange.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>RabbitMQ consumer with manual ack — no message lost on crash</li>
+          <li>Dead-letter exchange + retry queue with 3-attempt exponential backoff</li>
+          <li>REST task-processor backend called for each work item</li>
+          <li>PostgreSQL audit trail — every attempt recorded with status and latency</li>
+          <li>Integration tests with TestContainers RabbitMQ + WireMock</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interface: <code>RABBITMQ</code> (JSON) ops: <code>Create · Update</code><br>
+          Backends: <code>REST</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Create · Update</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called task-queue-processor (group io.tasks, service taskqueueprocessor). It consumes new tasks (create) and updated/retry tasks (update) from a RabbitMQ queue. Backends: an external REST API for dispatching tasks to the processor (create only) and PostgreSQL via JPA for persisting task state and attempt logs (create and update). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-rabbitmq-processor', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-rabbitmq-processor', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-rabbitmq-processor" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-rabbitmq-processor', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-rabbitmq-processor">I need to transform this generated microservice into a RabbitMQ
+Work Queue Processor for background task execution. Here's what I need:
+
+DOMAIN:
+- Replace Order/Purchase domain with WorkTask domain
+- WorkTask has: taskId (UUID), taskType (TaskType enum: EMAIL_SEND,
+  REPORT_GENERATE, DATA_EXPORT, IMAGE_RESIZE, NOTIFICATION_PUSH),
+  priority (Priority enum: LOW, NORMAL, HIGH, CRITICAL),
+  payload (String — JSON string, task-type-specific),
+  status (TaskStatus enum: QUEUED, PROCESSING, COMPLETED,
+  FAILED, DEAD_LETTERED),
+  result (String, nullable), attemptCount (Integer), maxAttempts (Integer, default 3),
+  errorMessage (String, nullable), queuedAt (Instant),
+  startedAt (Instant, nullable), completedAt (Instant, nullable)
+- TaskAttemptLog (JPA): id (Long PK auto), taskId, attemptNumber (int),
+  processorResponse (String), attemptStatus (String),
+  latencyMs (Long), attemptedAt (Instant)
+
+RABBITMQ INTERFACE:
+- Main queue: task-queue (durable)
+- Dead-letter exchange: task-dlx
+- Dead-letter queue: task-dead-letter (durable, holds for 5 min then re-routes)
+- Retry queue: task-retry (x-dead-letter-exchange → task-queue)
+- Message acknowledgement: manual (ack on success, nack on retry/dead-letter)
+- CreateOrder: process new WorkTask from task-queue
+- UpdateOrder: process retry WorkTask (incrementing attemptCount)
+
+REST BACKEND — Task Processor API (WireMock):
+POST /process-task
+  Body: { taskId, taskType, payload, priority }
+  Response: { taskId, result, processingTimeMs }
+WireMock stubs:
+  1. EMAIL_SEND success: { result: "Email delivered to 142 recipients" }
+  2. REPORT_GENERATE success: { result: "Report report-2025-001.pdf generated" }
+  3. Transient failure: 503 (triggers retry with backoff)
+  4. Permanent failure: 422 { error: "Invalid payload format" }
+
+JPA BACKEND (tables: WORK_TASKS + TASK_ATTEMPT_LOGS):
+Work tasks: task_id VARCHAR(36) PK, task_type, priority, status,
+  payload TEXT, result TEXT nullable, attempt_count INT, max_attempts INT,
+  error_message VARCHAR(500) nullable,
+  queued_at, started_at, completed_at TIMESTAMP
+Attempt logs: id BIGINT PK auto, task_id VARCHAR(36),
+  attempt_number INT, processor_response TEXT, attempt_status VARCHAR(20),
+  latency_ms BIGINT, attempted_at TIMESTAMP
+Flyway migration: V1__create_work_tasks.sql
+
+PROCESSING FLOW (central CreateOrder / UpdateOrder routes):
+1. RabbitMQ consumer receives WorkTask JSON
+2. JPA CreateOrder/UpdateOrder: upsert WorkTask (status=PROCESSING, startedAt=now(), increment attemptCount)
+3. Call REST backend POST /process-task, measure latencyMs
+4. On 200 success:
+   - status=COMPLETED, result from response, completedAt=now()
+   - JPA UpdateOrder: update WorkTask → JPA CreateOrder: log TaskAttemptLog (COMPLETED)
+   - Ack message
+5. On 503 (transient):
+   - JPA CreateOrder: log attempt (RETRYING)
+   - If attemptCount &lt; maxAttempts: nack → route to retry queue (exponential backoff)
+   - If attemptCount >= maxAttempts: status=DEAD_LETTERED
+     → JPA UpdateOrder + CreateOrder log (DEAD_LETTERED) → ack (do not keep retrying)
+6. On 422 (permanent):
+   - status=FAILED, errorMessage from response
+   - JPA UpdateOrder + CreateOrder log (FAILED) → ack (do not retry permanent failures)
+
+After making all changes:
+- Replace Order/Purchase domain with WorkTask domain
+- Configure RabbitMQ queues, DLX, and retry exchange in application.yml
+- Implement manual ack/nack in the RabbitMQ consumer route
+- Add Flyway migration V1__create_work_tasks.sql
+- Update application.yml with RabbitMQ connection, queue names, REST backend URL
+- Update Docker Compose (RabbitMQ with management UI, WireMock, PostgreSQL)
+- Make sure all unit tests, integration and black-box tests pass
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 14 — JMS Trade Settlement Bridge
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-jms-trade-settlement" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: JMS · REST</span>
+        <span class="badge badge-backend">Backends: REST · JPA (PostgreSQL) · AWS SNS</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>JMS Trade Settlement Bridge</h2>
+    <p class="recipe-tagline">Consume trade events from an enterprise JMS queue, route them to a downstream settlement REST API, audit-log every trade to PostgreSQL, and fan out completion notifications via AWS SNS. A REST query API exposes the audit log for compliance reporting.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>JMS consumer for incoming trade events (new trade + trade update)</li>
+          <li>REST settlement caller — invokes downstream settlement system per trade</li>
+          <li>JPA audit log with status, settlement reference, and timestamps</li>
+          <li>AWS SNS notification fan-out on every settled or failed trade</li>
+          <li>REST query endpoints to list/get audit records for compliance</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>JMS</code> (JSON) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>List · Get</code><br>
+          Backends: <code>REST</code> (JSON) ops <code>Create · Update</code>, <code>JPA</code> (PostgreSQL) ops <code>Create · Update · List · Get</code>, <code>AWS SNS</code> (JSON) ops <code>Create · Update</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called trade-settlement-bridge (group io.finance, service tradesettlement). It needs a JMS consumer for new and updated trade events, and a REST API for listing and getting audit records. Backends: an external REST settlement system (create and update), PostgreSQL via JPA (create, update, list, and get for audit), and AWS SNS for trade-completed notifications (create and update). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-jms-trade-settlement', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-jms-trade-settlement', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-jms-trade-settlement" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-jms-trade-settlement', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-jms-trade-settlement">I need to transform this generated microservice into a JMS Trade
+Settlement Bridge. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with Trade
+- Trade has: tradeId (UUID), instrument (string), side (BUY/SELL),
+  quantity (BigDecimal), price (BigDecimal), currency (ISO 4217),
+  counterpartyId (string), status (NEW/SETTLED/FAILED),
+  settlementRef (string, set after settlement), createdAt, settledAt
+
+JMS CONSUMER:
+- Two queues: trade.new (new trades) and trade.update (revisions)
+- Each message triggers the central settlement route
+- Use a transacted JMS listener with redelivery on transient failures
+
+CENTRAL SETTLEMENT FLOW (per trade):
+1. Persist the trade to PostgreSQL with status=NEW
+2. Call the REST settlement system
+3. On success: update status=SETTLED, settlementRef from response,
+   then publish to SNS topic 'trade-settled'
+4. On failure: update status=FAILED, then publish to SNS topic
+   'trade-failed' with the error reason
+
+REST QUERY API:
+- GET /audit/trades?status={status}&page={p}&pageSize={n} (paginated)
+- GET /audit/trades/{tradeId}
+
+SNS NOTIFICATIONS:
+- topic 'trade-settled' on success: tradeId, settlementRef, settledAt
+- topic 'trade-failed' on failure: tradeId, errorCode, errorMessage
+
+ERROR HANDLING:
+- Transient REST errors (5xx, timeout) → JMS redelivery up to 3 times
+- 4xx from settlement system → status=FAILED, no redelivery
+- All errors logged and surfaced in the audit record
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Update OpenAPI spec for the query endpoints
+- Update application.yml with JMS connection settings and SNS topics
+- Update Docker Compose with an Artemis broker
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 15 — AWS-Native Serverless Event Router
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-aws-event-router" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus + Native</span>
+        <span class="badge badge-iface">Interfaces: AWS SQS · REST</span>
+        <span class="badge badge-backend">Backends: AWS DynamoDB · AWS SNS · REST</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>AWS-Native Serverless Event Router</h2>
+    <p class="recipe-tagline">Poll incoming events from an SQS queue, persist routing state to DynamoDB, fan out to downstream consumers via SNS, and invoke an external REST API for enrichment. A REST query API exposes routing decisions. Compiles to a native executable for sub-100ms cold-start on AWS Fargate or Lambda.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>SQS consumer for incoming routing events (with visibility-timeout based retries)</li>
+          <li>DynamoDB state store keyed by eventId — partition-friendly, supports millions of events/day</li>
+          <li>REST enrichment caller per event (adds metadata from a downstream service)</li>
+          <li>SNS fan-out to multiple subscriber topics based on routing rules</li>
+          <li>Quarkus native build — ~70ms startup, fits a 256 MB Lambda comfortably</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>AWS SQS</code> (JSON) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>List · Get</code><br>
+          Backends: <code>AWS DynamoDB</code> ops <code>Create · Update · List · Get</code>, <code>AWS SNS</code> (JSON) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>Create · Update</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called aws-event-router (group io.cloud, service eventrouter). It needs an AWS SQS consumer for incoming events (create and update) and a REST API for listing and getting routing decisions. Backends: AWS DynamoDB for state (create, update, list, and get), AWS SNS for fan-out notifications (create and update), and an external REST enrichment API (create and update). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-aws-event-router', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-aws-event-router', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-aws-event-router" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-aws-event-router', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-aws-event-router">I need to transform this generated microservice into an AWS-Native
+Serverless Event Router. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with RoutingEvent
+- RoutingEvent has: eventId (UUID, partition key), tenantId,
+  eventType (string), payload (JSON map), priority (LOW/NORMAL/HIGH),
+  status (RECEIVED/ENRICHED/ROUTED/FAILED), routedTopics (list),
+  enrichmentRef (string), createdAt, processedAt
+
+SQS CONSUMER:
+- Polls the routing queue with long-polling (20s wait time)
+- Each message becomes a RoutingEvent with status=RECEIVED
+- Visibility timeout of 90s allows enrichment + routing in one pass
+
+CENTRAL ROUTING FLOW:
+1. Read SQS message → create RoutingEvent with status=RECEIVED
+2. Persist to DynamoDB
+3. Call REST enrichment API (adds tenant context + risk score)
+4. Update DynamoDB: status=ENRICHED, store enrichmentRef
+5. Determine target SNS topics from routingRules (e.g.,
+   priority=HIGH → topic 'critical-events'; eventType='payment'
+   → topic 'payment-events')
+6. Publish to each target SNS topic; collect topic ARNs into
+   routedTopics
+7. Update DynamoDB: status=ROUTED, processedAt now
+
+REST QUERY API:
+- GET /events?tenantId={t}&status={s}&page={p}&pageSize={n}
+  (paginated, DynamoDB Scan with FilterExpression)
+- GET /events/{eventId}
+
+DYNAMODB SCHEMA:
+- Partition key: eventId
+- GSI: tenantId-createdAt-index (for tenant-scoped queries)
+- TTL attribute: ttl (auto-delete events older than 30 days)
+
+ERROR HANDLING:
+- Enrichment 5xx → exponential backoff, SQS message returns to queue
+- Routing failures → status=FAILED, publish to 'dlq-events' SNS topic
+- Capture last error message and timestamp in the DynamoDB record
+
+NATIVE BUILD:
+- Add RoutingEvent and all DTOs to ReflectionConfig.java
+- Verify the project builds with -Pnative and image fits 256 MB
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Update OpenAPI spec for the query endpoints
+- Update application.yml with SQS queue URL, SNS topic ARNs, DynamoDB
+  table name (env-overridable)
+- LocalStack-based integration tests for SQS/SNS/DynamoDB
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 16 — Cassandra Timeseries Metrics Ingest
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-cassandra-timeseries" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interfaces: Kafka (AVRO + Schema Registry) · REST</span>
+        <span class="badge badge-backend">Backends: Cassandra · AWS S3</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>Cassandra Timeseries Metrics Ingest</h2>
+    <p class="recipe-tagline">Consume schema-registered metric events from Kafka, write hot timeseries data to Cassandra (partition-per-day pattern), and archive raw payloads to S3 for cold storage and replay. A REST query API exposes recent metrics with time-range filters.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Kafka AVRO consumer wired to Apicurio Schema Registry for schema evolution</li>
+          <li>Cassandra ingest with partition key (metricName + dayBucket) — millions of writes/day</li>
+          <li>S3 cold-archive writer batching 5-minute windows as Parquet-friendly JSONL</li>
+          <li>REST query API with time-range scans (last N hours, downsampled if N &gt; 24h)</li>
+          <li>End-to-end black-box test using Testcontainers Kafka + Cassandra + LocalStack S3</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>Kafka</code> (AVRO + SchemaRegistry) ops <code>Create</code>, <code>REST</code> (JSON) ops <code>List · Get</code><br>
+          Backends: <code>Cassandra</code> ops <code>Create · List · Get</code>, <code>AWS S3</code> (JSON) ops <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called metrics-ingest (group io.observability, service metricsingest). It needs a Kafka consumer using AVRO with Apicurio Schema Registry for incoming metric events (create) and a REST API for listing and getting recent metrics. Backends: Cassandra for hot timeseries storage (create, list, and get) and AWS S3 for cold archival (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-cassandra-timeseries', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-cassandra-timeseries', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-cassandra-timeseries" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-cassandra-timeseries', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-cassandra-timeseries">I need to transform this generated microservice into a Cassandra
+Timeseries Metrics Ingest service. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with MetricEvent
+- MetricEvent has: metricName (string), tenantId, timestamp (Instant,
+  milliseconds), value (double), unit (string), tags (map of string),
+  source (hostname or service name)
+
+AVRO SCHEMA:
+- Define MetricEvent.avsc registered with Apicurio Schema Registry
+- Use BACKWARD compatibility so consumers can evolve fields safely
+
+KAFKA CONSUMER:
+- Topic 'metrics-raw' — schema-registered AVRO
+- Manual ack mode; batch up to 100 records per ack to reduce overhead
+
+CENTRAL INGEST FLOW:
+1. Deserialize AVRO record → MetricEvent
+2. Write to Cassandra (single insert, prepared statement)
+3. Append to in-memory 5-minute window buffer keyed by metricName
+4. When buffer reaches 5 minutes or 1000 records → flush to S3
+
+CASSANDRA SCHEMA:
+- Table: metrics_by_day
+- Partition key: (metricName, dayBucket) where dayBucket = yyyy-MM-dd
+- Clustering: timestamp DESC
+- Columns: tenantId, value, unit, tags, source
+- TTL: 30 days at table level
+
+S3 ARCHIVE:
+- Bucket: ${METRICS_ARCHIVE_BUCKET}
+- Key format: archive/{yyyy/MM/dd}/{HH}/{metricName}-{HHmm}-{uuid}.jsonl
+- One JSON object per line — easy Athena/DuckDB querying
+
+REST QUERY API:
+- GET /metrics?name={n}&from={iso}&to={iso}&page={p}&pageSize={s}
+  — bounded scan, returns at most 10000 points
+- GET /metrics/{name}/latest — last data point per source
+
+ERROR HANDLING:
+- Cassandra write failure → Kafka redelivery (no ack)
+- S3 archive failure → continue serving Cassandra; alert on consecutive
+  failures
+- Schema-registry unreachable → fail-fast on startup
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Add Testcontainers for Cassandra + Apicurio + LocalStack S3
+- Update application.yml with all topic, bucket, and Cassandra
+  contact-point settings (env-overridable)
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 17 — AMQP Enterprise Messaging Hub
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-amqp-messaging-hub" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: AMQP · REST</span>
+        <span class="badge badge-backend">Backends: AMQP · REST · JPA (PostgreSQL)</span>
+      </div>
+      <span class="badge badge-intermediate">Intermediate</span>
+    </div>
+    <h2>AMQP Enterprise Messaging Hub</h2>
+    <p class="recipe-tagline">Bridge two AMQP-based systems with content-based routing. Receive messages from an inbound AMQP queue, enrich each one with metadata from a downstream REST service, persist the routing decision to PostgreSQL, and forward to a destination AMQP queue. A REST API exposes the routing audit log.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>AMQP consumer with prefetch tuning and manual ack</li>
+          <li>Content-based router using message headers + REST enrichment</li>
+          <li>AMQP producer that publishes to one of N destination queues based on routing rules</li>
+          <li>JPA audit log of every routed message with source, destination, and decision reason</li>
+          <li>REST query API to list and inspect audit records</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>AMQP</code> (JSON) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>List · Get</code><br>
+          Backends: <code>AMQP</code> (JSON) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>Create · Update</code>, <code>JPA</code> (PostgreSQL) ops <code>Create · Update · List · Get</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called amqp-messaging-hub (group io.enterprise, service amqphub). It needs an AMQP consumer for incoming messages (create and update) and a REST API for listing and getting audit records. Backends: an AMQP producer for forwarded messages (create and update), an external REST enrichment API (create and update), and PostgreSQL via JPA for audit logging (create, update, list, and get). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-amqp-messaging-hub', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-amqp-messaging-hub', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-amqp-messaging-hub" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-amqp-messaging-hub', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-amqp-messaging-hub">I need to transform this generated microservice into an AMQP
+Enterprise Messaging Hub. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with HubMessage
+- HubMessage has: messageId (UUID), sourceQueue, destinationQueue,
+  routingKey, payload (string), enrichmentRef, decision
+  (FORWARDED/DROPPED/DLQ), reason (string), createdAt, processedAt
+
+AMQP CONSUMER:
+- Single source queue 'hub.inbound' with prefetch=50, manual ack
+- Each message carries headers: tenantId, messageType, priority
+
+CENTRAL ROUTING FLOW:
+1. Receive AMQP message → build HubMessage with status pending
+2. Call REST enrichment API with tenantId + messageType
+   (returns tier, allowedDestinations, riskScore)
+3. Apply routing rules:
+   - riskScore &gt; 80 → destination 'hub.dlq', decision=DLQ
+   - messageType='priority' AND tier='gold' → 'hub.gold-fast',
+     decision=FORWARDED
+   - otherwise → 'hub.default', decision=FORWARDED
+4. Persist HubMessage to PostgreSQL
+5. Publish to chosen destination AMQP queue with routingKey
+6. Ack the inbound message
+
+REST QUERY API:
+- GET /audit/messages?decision={d}&from={iso}&to={iso}&page={p}
+- GET /audit/messages/{messageId}
+
+ERROR HANDLING:
+- Enrichment 5xx → exponential backoff, redeliver from queue
+- Enrichment 4xx → decision=DLQ, reason='enrichment-rejected'
+- Destination publish failure → audit with decision=DLQ, route to
+  'hub.dlq' as fallback
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Update Docker Compose with an Artemis/ActiveMQ broker
+- Update application.yml with AMQP connection + per-destination queue
+  names (env-overridable)
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 18 — SQL-Poll API Gateway
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-sql-poll-gateway" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: SQL (PostgreSQL polling)</span>
+        <span class="badge badge-backend">Backends: REST · Cache (Caffeine)</span>
+      </div>
+      <span class="badge badge-beginner">Beginner</span>
+    </div>
+    <h2>SQL-Poll API Gateway</h2>
+    <p class="recipe-tagline">A polling bridge between a legacy database and a modern API. Detect new rows in a PostgreSQL outbox table on a configurable interval, deduplicate via an in-process Caffeine cache, then forward each row to a downstream REST API. Demonstrates SQL-as-source (polling), not SQL-as-store.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>SQL polling consumer on a PostgreSQL outbox table — every N seconds</li>
+          <li>Caffeine in-process dedupe by messageId (10-minute TTL) — prevents replay storms</li>
+          <li>REST forwarder calling the downstream API with retry + dead-letter</li>
+          <li>Mark-as-processed step (UPDATE outbox SET status='SENT') to prevent re-polling</li>
+          <li>Health-check counters: rows polled, rows forwarded, dupes skipped, failures</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>SQL</code> (PostgreSQL polling, JSON) ops <code>Create</code><br>
+          Backends: <code>REST</code> (JSON) ops <code>Create</code>, <code>Cache</code> (Caffeine) ops <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called outbox-gateway (group io.integration, service outboxgateway). It should poll a PostgreSQL outbox table (create — each new row triggers a route). Backends: an external REST API for forwarding (create only) and a Caffeine in-process cache for idempotency dedupe (create only). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-sql-poll-gateway', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-sql-poll-gateway', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-sql-poll-gateway" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-sql-poll-gateway', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-sql-poll-gateway">I need to transform this generated microservice into an Outbox-Polling
+API Gateway. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with OutboxRecord
+- OutboxRecord has: messageId (UUID, unique), aggregateId, eventType,
+  payload (JSON text), status (NEW/SENT/FAILED), attempts (int),
+  createdAt, sentAt, lastError
+
+POSTGRESQL OUTBOX TABLE:
+- Flyway migration creates table 'outbox_records'
+- Indexes: (status, createdAt) for efficient polling
+- Polling query: SELECT * FROM outbox_records WHERE status='NEW'
+  ORDER BY createdAt LIMIT 50 FOR UPDATE SKIP LOCKED
+
+SQL POLLING CONSUMER:
+- Camel SQL component, poll interval configurable
+  (camelbee.outbox.poll-interval, default 5000ms)
+- Use 'FOR UPDATE SKIP LOCKED' to allow horizontal scale-out
+- One Camel exchange per row
+
+CENTRAL FORWARD FLOW:
+1. Read OutboxRecord
+2. Check Caffeine dedupe cache by messageId — if hit, mark SENT
+   and skip downstream
+3. Call downstream REST API with payload + idempotency-key header
+4. On success: UPDATE row SET status='SENT', sentAt=NOW; cache hit
+5. On failure: UPDATE row SET attempts=attempts+1, lastError=...
+   - attempts &lt; 5 → leave status=NEW for retry on next poll
+   - attempts &gt;= 5 → status=FAILED, surface in health endpoint
+
+CAFFEINE CACHE:
+- Key: messageId, value: sentAt
+- Max size 50000, TTL 10 minutes
+- Purpose: protect downstream from duplicate sends within the
+  retry window even if the DB UPDATE is delayed
+
+OBSERVABILITY:
+- Micrometer counters: outbox_polled_total, outbox_forwarded_total,
+  outbox_dedup_skipped_total, outbox_failed_total
+- /health/outbox endpoint reports FAILED row count + last poll time
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Provide a seeder SQL script that inserts a few sample NEW rows
+- Use WireMock for the downstream REST API in black-box tests
+- Update application.yml with poll interval and downstream URL
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 19 — MongoDB Change Watcher with Relational Mirror
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-mongo-change-watcher" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interfaces: MongoDB (polling) · REST</span>
+        <span class="badge badge-backend">Backends: JPA (PostgreSQL) · Kafka</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>MongoDB Change Watcher with Relational Mirror</h2>
+    <p class="recipe-tagline">Poll a MongoDB collection for new and updated documents, mirror them to a PostgreSQL table for relational queries, and publish each change to a Kafka topic so other services can subscribe. A REST API exposes the mirrored data with paginated queries that the original Mongo collection can't serve efficiently.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>MongoDB collection-polling consumer using a high-water-mark cursor on _id or updatedAt</li>
+          <li>Domain-to-relational mapper that flattens nested Mongo documents into JPA-managed tables</li>
+          <li>Kafka publisher emitting a CDC-style change event per write or update</li>
+          <li>REST query API with rich filters (status, date range, tenant) backed by PostgreSQL indexes</li>
+          <li>Resumable from last-processed _id after restarts — no missed updates</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>MongoDB</code> (JSON polling) ops <code>Create · Update</code>, <code>REST</code> (JSON) ops <code>List · Get</code><br>
+          Backends: <code>JPA</code> (PostgreSQL) ops <code>Create · Update · List · Get</code>, <code>Kafka</code> (AVRO) ops <code>Create · Update</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called mongo-mirror (group io.data, service mongomirror). It should poll a MongoDB collection for new and updated documents (create and update) and expose a REST API for listing and getting mirrored records. Backends: PostgreSQL via JPA as the relational mirror (create, update, list, and get) and Kafka for CDC-style change events (create and update). Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-mongo-change-watcher', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-mongo-change-watcher', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-mongo-change-watcher" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-mongo-change-watcher', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-mongo-change-watcher">I need to transform this generated microservice into a MongoDB Change
+Watcher with a relational mirror. Here's what I need:
+
+DOMAIN:
+- Replace the Order/Purchase domain with CustomerProfile
+- The MongoDB source collection 'customer_profiles' has nested
+  documents (address: {street, city, country}, preferences: {...})
+- The PostgreSQL mirror flattens to columns: id, tenantId, email,
+  fullName, street, city, country, preferenceLanguage, status,
+  createdAt, updatedAt
+
+MONGODB POLLING CONSUMER:
+- Poll 'customer_profiles' every N seconds
+  (camelbee.mongo.poll-interval, default 3000ms)
+- High-water-mark cursor: WHERE updatedAt &gt; lastSeenUpdatedAt
+- Persist lastSeenUpdatedAt to a checkpoint collection so restarts
+  resume cleanly
+- Batch limit 200 docs per poll
+
+CENTRAL SYNC FLOW (per Mongo document):
+1. Map nested Mongo document → flat CustomerProfile
+2. UPSERT into PostgreSQL via JPA (insert if new id, update otherwise)
+3. Publish AVRO change event to Kafka topic 'customer-profiles-cdc'
+   with operation=CREATE or UPDATE
+4. Advance lastSeenUpdatedAt on the checkpoint
+
+REST QUERY API:
+- GET /customers?status={s}&tenantId={t}&from={iso}&to={iso}
+  &page={p}&pageSize={n}
+- GET /customers/{id}
+
+KAFKA CHANGE EVENTS:
+- Topic: 'customer-profiles-cdc'
+- Headers: operation (CREATE/UPDATE), source ('mongo-mirror'),
+  tenantId
+- Body (AVRO): id, operation, before (null for create), after, ts
+
+ERROR HANDLING:
+- Mongo unreachable → log + retry on next poll (no checkpoint advance)
+- PostgreSQL constraint violation → log + skip the doc, do not block
+  the poll
+- Kafka publish failure → JPA write rolls back, doc gets re-processed
+  on next poll
+
+After making all changes:
+- Make sure all unit tests, integration and black-box tests pass
+- Testcontainers: Mongo + PostgreSQL + Kafka
+- Add Flyway migrations for the PostgreSQL mirror table + indexes
+- Add new model classes to ReflectionConfig.java for native build
+- Update application.yml with Mongo URI, Postgres URL, Kafka brokers
+  (env-overridable)
+
+Please follow all patterns in CLAUDE.md and .claude/ exactly.
+Run the tests after changes to verify everything works.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 20 — AI Support Ticket Triage
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-ticket-triage" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interface: REST</span>
+        <span class="badge badge-backend">Backends: LangChain4j Agent (OpenAI) · JPA (PostgreSQL) · Kafka</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>AI Support Ticket Triage</h2>
+    <p class="recipe-tagline">Every inbound ticket is classified, prioritised and answered by an LLM before it is ever stored — category, priority, sentiment and a drafted first reply, in one pass. With a hard degraded mode so a slow or broken model never loses a customer's ticket.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>REST API that accepts a ticket and returns it already triaged</li>
+          <li>LangChain4j agent backend calling OpenAI with a strict-JSON contract and a temperature tuned for classification</li>
+          <li>Degraded mode: on timeout, HTTP error or unparseable JSON the ticket is still saved and still published — escalated to a human</li>
+          <li>Kafka event per triaged ticket for downstream routing and analytics</li>
+          <li>WireMock-stubbed LLM in every test — the suite never calls a real model or spends a token</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>REST</code> (JSON) ops: <code>Create · Get · List</code><br>
+          Backends: <code>LANGCHAIN4JAGENT</code> (OpenAI) ops: <code>Create</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Create · Get · List</code> &nbsp;·&nbsp; <code>KAFKA</code> (JSON) ops: <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called support-triage-service (group io.support, service supporttriage). It needs a REST API for creating, getting and listing support tickets. Backends: a LangChain4j agent using OpenAI for create only, PostgreSQL via JPA for create, get and list, and a Kafka producer using JSON for create only. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-ticket-triage', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-ticket-triage', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-ticket-triage" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool (empty directory)</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-ticket-triage', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-ticket-triage">I need to transform this generated microservice into an AI Support Ticket
+Triage Service. Replace the entire Order/Purchase domain with the Support
+Ticket domain below. Do not deviate from field names, enum values, endpoint
+paths, table names, or the agent contract specified here.
+
+DOMAIN MODELS
+
+SupportTicket  (API + domain model)
+  ticketId          String       UUID, generated on submit
+  customerId        String       provided by caller
+  customerEmail     String
+  customerTier      CustomerTier enum: FREE, PRO, ENTERPRISE
+  channel           Channel      enum: EMAIL, CHAT, PHONE, WEB
+  subject           String       max 200
+  body              String       max 5000
+  status            TicketStatus enum: TRIAGED, ESCALATED
+  category          Category     nullable until triaged
+                                 enum: BILLING, TECHNICAL, ACCOUNT,
+                                       FEATURE_REQUEST, COMPLAINT, OTHER
+  priority          Priority     nullable until triaged
+                                 enum: P1, P2, P3, P4
+  sentiment         Sentiment    nullable until triaged
+                                 enum: ANGRY, FRUSTRATED, NEUTRAL, POSITIVE
+  suggestedReply    String       nullable, agent-drafted, max 2000
+  escalate          Boolean      nullable, agent decision
+  confidence        Double       nullable, 0.0-1.0
+  triageReasoning   String       nullable, max 1000
+  createdAt         Instant      set on submit
+  triagedAt         Instant      nullable
+
+TriageRequest  (infra model — agent input)
+  subject, body, channel, customerTier
+
+TriageResult  (infra model — agent output, strict JSON)
+  category, priority, sentiment, suggestedReply,
+  escalate (boolean), confidence (double), reasoning
+
+TicketTriagedEvent  (Kafka JSON — support-tickets.triaged)
+  ticketId, customerId, customerTier, category, priority,
+  sentiment, escalate, confidence, triagedAt
+
+REST INTERFACE  (replace order-api.yaml entirely)
+
+POST   /support-tickets
+  operationId: createTicket          slot: CreateOrder
+  Body:     SupportTicket, excluding ticketId, status, createdAt, triagedAt
+            and every agent-populated field
+  Response 201: full SupportTicket including the triage result
+
+GET    /support-tickets/{ticketId}
+  operationId: getTicket             slot: GetOrder
+  Response 200: full SupportTicket
+
+GET    /support-tickets?category={c}&amp;priority={p}&amp;page=0&amp;pageSize=20
+  operationId: listTickets           slot: ListOrders
+  Response 200: { tickets: SupportTicket[], totalItems, page, pageSize }
+
+LANGCHAIN4J AGENT BACKEND  (provider: OpenAI)
+
+The agent is called once per ticket inside the central CreateOrder route,
+BEFORE the ticket is persisted. The triage result is part of the row that
+gets written, so there is no second update and no partially-triaged state
+is ever visible.
+
+System prompt (@SystemMessage):
+  "You are a support ticket triage assistant for a B2B SaaS company.
+   Classify the ticket and draft a first reply. Respond with STRICT JSON
+   matching the TriageResult schema and nothing else - no markdown fences,
+   no prose outside the JSON.
+   Rules:
+   - priority P1 only for an outage, data loss, a security issue, or an
+     ENTERPRISE customer who is completely blocked. P4 for feature
+     requests and general questions.
+   - escalate = true when sentiment is ANGRY, or priority is P1, or the
+     customer tier is ENTERPRISE and the category is TECHNICAL.
+   - confidence is your own 0.0-1.0 certainty in the classification.
+   - suggestedReply is addressed to the customer, at most 3 sentences, and
+     never promises a refund, a delivery date, or a specific fix."
+
+User message (@UserMessage):
+  "Channel: {channel}
+   Customer tier: {customerTier}
+   Subject: {subject}
+   Body: {body}"
+
+Agent configuration in application.yml:
+  model:       gpt-4o-mini
+  temperature: 0.2      (classification wants determinism, not creativity)
+  timeout:     20s
+  max-retries: 2
+  API key read from env OPENAI_API_KEY. Never commit a key, never put one
+  in application.yml, never log the request or response body verbatim.
+
+DEGRADED MODE  (mandatory - the LLM is a third-party dependency)
+
+On agent timeout, HTTP error, or a response that will not parse as
+TriageResult, fall back to:
+  category = OTHER, priority = P3, sentiment = NEUTRAL,
+  escalate = true, confidence = 0.0,
+  triageReasoning = "Triage unavailable: {reason} - routed to a human"
+The ticket is STILL persisted and STILL published to Kafka. A failing model
+must never lose a customer's ticket, and must never return a 5xx to the
+caller. Log the failure at WARN with the ticketId.
+
+KAFKA TOPIC  (JSON)
+
+support-tickets.triaged   publish TicketTriagedEvent  - CreateOrder
+
+DATABASE  (table: SUPPORT_TICKETS)
+
+  id                BIGINT        PK, auto-generated
+  ticket_id         VARCHAR(36)   unique, UUID
+  customer_id       VARCHAR(100)
+  customer_email    VARCHAR(200)
+  customer_tier     VARCHAR(20)
+  channel           VARCHAR(20)
+  subject           VARCHAR(200)
+  body              TEXT
+  status            VARCHAR(20)
+  category          VARCHAR(30)   nullable
+  priority          VARCHAR(4)    nullable
+  sentiment         VARCHAR(20)   nullable
+  suggested_reply   TEXT          nullable
+  escalate          BOOLEAN       nullable
+  confidence        DOUBLE PRECISION nullable
+  triage_reasoning  VARCHAR(1000) nullable
+  created_at        TIMESTAMP
+  triaged_at        TIMESTAMP     nullable
+
+  Index on (status, priority) and on (customer_id, created_at).
+  Flyway migration: V1__create_support_tickets.sql
+
+SUBMIT FLOW  (central CreateOrder route)
+
+  → generate ticketId (UUID), set createdAt = now()
+  → LangChain4j agent: TriageRequest → TriageResult
+      on any failure apply the degraded-mode defaults above
+  → merge the result onto the ticket, set triagedAt = now()
+  → status = ESCALATED when escalate == true, otherwise TRIAGED
+  → JPA: save the fully triaged ticket (a single insert)
+  → Kafka: publish TicketTriagedEvent to support-tickets.triaged
+  → return 201 with the full SupportTicket
+
+TESTING THE AGENT  (do not skip - this is the part that usually goes wrong)
+
+No test at any level may call a real LLM. Point the OpenAI base-url at
+WireMock in the test, itest and bbtest profiles and stub the chat
+completions endpoint. Required scenarios:
+  1. Success - a well-formed TriageResult; assert every field lands on the
+     persisted row and on the Kafka event.
+  2. P1 escalation - ANGRY sentiment; assert status = ESCALATED.
+  3. Malformed response - the model returns prose instead of JSON; assert
+     the degraded-mode defaults, a 201 (not a 5xx), a persisted row and a
+     published event.
+  4. Timeout - WireMock fixed delay beyond the configured timeout; assert
+     the same degraded-mode outcome.
+Assert on the request WireMock received too: the system prompt is present
+and the temperature is 0.2.
+
+INSTRUCTIONS
+
+1. Replace the entire Order/Purchase domain - models, mappers, routes,
+   tests, OpenAPI spec, Kafka topic name, test data files, Flyway migration.
+
+2. Implement the submit flow exactly as specified, with the agent call and
+   its degraded-mode fallback inside the central CreateOrder route.
+
+3. Update application.yml with the agent model, temperature, timeout,
+   retry and API-key env reference, the Kafka topic name, and the WireMock
+   base-url override for the test profiles.
+
+4. Register every new model class in config/ReflectionConfig.java for the
+   native build.
+
+5. Add the WireMock LLM stubs described above to Docker Compose and the
+   TestContainers setup.
+
+6. After all changes run unit tests, integration tests, and black-box
+   tests. All must pass.
+
+Follow all patterns in CLAUDE.md and .claude/ exactly.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 21 — Document Q&amp;A with RAG
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-rag-document-qa" data-framework="quarkus">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-quarkus">Quarkus</span>
+        <span class="badge badge-iface">Interface: REST</span>
+        <span class="badge badge-backend">Backends: LangChain4j Embeddings (PGVector) · LangChain4j Agent (OpenAI) · JPA (PostgreSQL)</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>Document Q&amp;A with RAG</h2>
+    <p class="recipe-tagline">A complete retrieval-augmented generation pipeline as Camel routes: ingest chunks and embeds, ask runs a vector search and hands the top-K passages to an LLM, and every answer comes back with citations. PGVector rides in the same PostgreSQL container as the metadata — one database, no extra infrastructure.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Ingest: deterministic chunking, embedding, and upsert into PGVector with document metadata</li>
+          <li>Ask: embed the question, cosine top-K with a score floor, then an LLM answer grounded strictly in the retrieved passages</li>
+          <li>Citations on every answer — document, source, ordinal, similarity score and the exact excerpt used</li>
+          <li>A refusal path: when nothing clears the score floor the service says so instead of letting the model invent an answer</li>
+          <li>Delete that removes the row <em>and</em> every vector belonging to it, so a deleted document cannot resurface in a later answer</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Quarkus</code> &nbsp;·&nbsp; Interfaces: <code>REST</code> (JSON) ops: <code>Create · Update · Get · List · Delete</code><br>
+          Backends: <code>LANGCHAIN4JEMBEDDING</code> (PGVector) ops: <code>Create · Update · Delete</code> &nbsp;·&nbsp; <code>LANGCHAIN4JAGENT</code> (OpenAI) ops: <code>Create</code> &nbsp;·&nbsp; <code>JPA</code> (PostgreSQL) ops: <code>Update · Get · List · Delete</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Quarkus microservice called knowledge-qa-service (group io.knowledge, service knowledgeqa). It needs a REST API with create, update, get, list and delete operations. Backends: a LangChain4j embedding store using PGVector for create, update and delete, a LangChain4j agent using OpenAI for create only, and PostgreSQL via JPA for update, get, list and delete. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-rag-document-qa', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-rag-document-qa', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-rag-document-qa" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool (empty directory)</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-rag-document-qa', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-rag-document-qa">I need to transform this generated microservice into a Document Q&amp;A
+service backed by retrieval-augmented generation. Replace the entire
+Order/Purchase domain with the domain below. Do not deviate from field
+names, endpoint paths, table names, chunking parameters, or the operation
+slot mapping specified here.
+
+OPERATION SLOT MAPPING  (read this before writing any route)
+
+The scaffold ships seven operation slots. This service uses five, and
+CreateOrder is deliberately the ASK path rather than the ingest path:
+LangChain4j agent backends support the CreateOrder slot only, and asking a
+question is the step that calls the agent. Ingest therefore takes the
+UpdateOrder slot. This is a slot assignment, not a naming accident - keep
+the route ids the scaffold generated and let the paths carry the meaning.
+
+  CreateOrder  = ask a question    (vector search + agent answer)
+  UpdateOrder  = ingest a document (chunk + embed + store)
+  GetOrder     = document metadata
+  ListOrders   = list documents
+  DeleteOrder  = delete a document and every vector belonging to it
+
+DOMAIN MODELS
+
+Document  (API + domain model)
+  documentId    String    UUID, generated on ingest
+  title         String    max 300
+  source        String    URL or filename, max 500
+  mimeType      String    text/plain, text/markdown
+  text          String    raw extracted text, max 200000, write-only
+  tags          String[]  optional, used as a search filter
+  chunkCount    Integer   set at ingest
+  tokenCount    Integer   set at ingest
+  ingestedAt    Instant
+
+DocumentChunk  (domain + infra model for the vector store)
+  chunkId       String    "{documentId}#{ordinal}"
+  documentId    String
+  ordinal       Integer   0-based
+  text          String
+  tokenCount    Integer
+  metadata      Map: documentId, title, source, ordinal, tags
+
+Question  (API + domain model)
+  questionId    String    UUID, generated on ask
+  question      String    max 1000
+  topK          Integer   default 5, max 20
+  filterTags    String[]  optional - restricts retrieval to matching docs
+  askedAt       Instant
+
+Answer  (API model)
+  questionId, answer, citations (Citation[]), model,
+  retrievedChunks (int), latencyMs, grounded (boolean)
+
+Citation
+  documentId, title, source, ordinal, score (double), excerpt (max 300)
+
+REST INTERFACE  (replace order-api.yaml entirely)
+
+POST   /questions
+  operationId: askQuestion            slot: CreateOrder
+  Body:     { question, topK, filterTags }
+  Response 200: Answer
+
+POST   /documents
+  operationId: ingestDocument         slot: UpdateOrder
+  Body:     { title, source, mimeType, text, tags }
+  Response 201: { documentId, chunkCount, tokenCount, ingestedAt }
+
+GET    /documents/{documentId}
+  operationId: getDocument            slot: GetOrder
+  Response 200: Document without the raw text field
+
+GET    /documents?tag={t}&amp;page=0&amp;pageSize=20
+  operationId: listDocuments          slot: ListOrders
+  Response 200: { documents: Document[], totalItems, page, pageSize }
+
+DELETE /documents/{documentId}
+  operationId: deleteDocument         slot: DeleteOrder
+  Response 204
+
+VECTOR STORE BACKEND  (LangChain4j Embeddings - PGVector)
+
+Embedding model: text-embedding-3-small, 1536 dimensions
+Store:           PGVector in the SAME PostgreSQL instance that holds the
+                 JPA metadata. One container, one datasource, one Flyway
+                 migration chain. Do not add a second database service.
+
+  ADD    (UpdateOrder): upsert one vector per chunk, with the chunk
+                        metadata above attached to each vector
+  SEARCH (CreateOrder): embed the question, cosine similarity, top-K,
+                        minScore 0.65, filtered by tags when filterTags
+                        is present
+  REMOVE (DeleteOrder): delete every vector whose metadata.documentId
+                        matches - not just the chunks you can enumerate
+
+CHUNKING  (deterministic - the tests assert exact chunk counts)
+
+  strategy:   recursive - split on blank lines, then sentences
+  maxTokens:  400 per chunk
+  overlap:    40 tokens between consecutive chunks
+  discard:    chunks under 20 tokens after splitting
+  ordinal:    0-based, assigned in document order, stable across re-ingest
+
+Re-ingesting the same documentId replaces the document: delete its vectors
+first, then add the new ones. Never leave orphaned vectors behind.
+
+AGENT BACKEND  (LangChain4j Agent - OpenAI)
+
+System prompt (@SystemMessage):
+  "You answer questions strictly from the numbered context passages you
+   are given. Rules:
+   - Use only the passages. Never use prior knowledge, never guess.
+   - Cite the passages you used by their number, inline, like [2].
+   - If the passages do not contain the answer, reply exactly:
+     I don't have enough information to answer that.
+   - Be concise: at most 150 words."
+
+User message (@UserMessage):
+  "Question: {question}
+
+   Context passages:
+   {numberedPassages}"
+
+Configuration: model gpt-4o-mini, temperature 0.0, timeout 30s,
+max-retries 2, API key from env OPENAI_API_KEY. Never commit a key.
+
+ASK FLOW  (central CreateOrder route)
+
+  → generate questionId (UUID), askedAt = now(), default topK to 5
+  → embedding SEARCH: top-K chunks above minScore 0.65
+  → if zero chunks clear the floor:
+        return Answer with
+          answer  = "I don't have enough information to answer that."
+          grounded = false, citations = [], retrievedChunks = 0
+        and DO NOT call the agent at all - no retrieval means no grounded
+        answer is possible, and calling the model anyway is how a RAG
+        service starts hallucinating
+  → build numbered passages from the retrieved chunks, in score order
+  → agent: question + passages → answer text
+  → map each retrieved chunk to a Citation, carrying its score and a
+    300-character excerpt
+  → grounded = true, latencyMs measured across search + agent
+  → return 200 with the Answer
+
+INGEST FLOW  (central UpdateOrder route)
+
+  → generate documentId (UUID), ingestedAt = now()
+  → chunk the text per the parameters above, compute tokenCount
+  → embedding REMOVE for this documentId (no-op on first ingest)
+  → embedding ADD for every chunk
+  → JPA: save the Document metadata with chunkCount and tokenCount,
+    never the raw text
+  → return 201
+
+DELETE FLOW  (central DeleteOrder route)
+
+  → JPA: delete the Document row, 404 if it does not exist
+  → embedding REMOVE every vector for that documentId
+  → return 204
+  A deleted document must not be able to surface in a later answer. Add an
+  integration test that ingests, deletes, then asks a question whose only
+  possible source was the deleted document, and asserts the refusal path.
+
+DATABASE  (table: DOCUMENTS - PGVector manages its own table)
+
+  id            BIGINT        PK, auto-generated
+  document_id   VARCHAR(36)   unique, UUID
+  title         VARCHAR(300)
+  source        VARCHAR(500)
+  mime_type     VARCHAR(100)
+  tags          VARCHAR(500)  comma-separated
+  chunk_count   INT
+  token_count   INT
+  ingested_at   TIMESTAMP
+
+  Flyway migrations:
+    V1__create_documents.sql
+    V2__enable_pgvector.sql   CREATE EXTENSION IF NOT EXISTS vector;
+  Use the pgvector/pgvector Postgres image in Docker Compose and in the
+  TestContainers compose file so the extension is available.
+
+TESTING  (do not skip - the retrieval half is the part that breaks)
+
+No test may call a real LLM or a real embedding API. Stub both the chat
+completions and the embeddings endpoints with WireMock in the test, itest
+and bbtest profiles. Return deterministic fake embedding vectors so
+similarity ordering is predictable and assertable.
+Required scenarios:
+  1. Ingest - assert the exact chunkCount for a fixed input document.
+  2. Ask with a hit - assert the answer, the citation ordinals, and that
+     scores come back in descending order.
+  3. Ask with no hit - everything below the score floor; assert the exact
+     refusal string, grounded = false, and that the agent was NEVER called
+     (verify zero WireMock requests to the completions endpoint).
+  4. Delete - ingest, delete, ask; assert the refusal path and that the
+     vector store holds no rows for that documentId.
+  5. Re-ingest - ingest the same documentId twice; assert the vector count
+     did not double.
+
+INSTRUCTIONS
+
+1. Replace the entire Order/Purchase domain - models, mappers, routes,
+   tests, OpenAPI spec, test data files, Flyway migrations.
+
+2. Implement the ask, ingest and delete flows exactly as specified,
+   including the no-retrieval refusal path.
+
+3. Update application.yml with the embedding model and dimensions, the
+   PGVector datasource, the chunking parameters, minScore, the agent
+   model and timeout, and the WireMock base-url overrides for tests.
+
+4. Register every new model class in config/ReflectionConfig.java for the
+   native build.
+
+5. Switch the Postgres image to pgvector/pgvector in docker-compose.yml,
+   compose-backends.yml and compose-blackbox.yml.
+
+6. After all changes run unit tests, integration tests, and black-box
+   tests. All must pass.
+
+Follow all patterns in CLAUDE.md and .claude/ exactly.</code></pre>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RECIPE 22 — B2B File Exchange Gateway (FTP + SFTP)
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="recipe-card" id="recipe-file-exchange-gateway" data-framework="springboot">
+    <div class="recipe-header-row">
+      <div class="recipe-badges">
+        <span class="badge badge-fw-springboot">Spring Boot</span>
+        <span class="badge badge-iface">Interfaces: FTP (CSV) · SFTP (CSV)</span>
+        <span class="badge badge-backend">Backends: JPA (PostgreSQL) · FTP · SFTP</span>
+      </div>
+      <span class="badge badge-advanced">Advanced</span>
+    </div>
+    <h2>B2B File Exchange Gateway</h2>
+    <p class="recipe-tagline">Carrier partners drop shipment manifests into a drop-box — the legacy ones over FTP, the rest over SFTP. Both land in one normalisation pipeline, and every file gets a machine-readable acknowledgement written back to the partner's outbox over the same protocol it arrived on.</p>
+
+    <div class="recipe-body">
+      <div class="recipe-what">
+        <h3>What you'll build</h3>
+        <ul>
+          <li>Two polling consumers — FTP and SFTP — feeding one shared central route, so partner transport is a config detail rather than a code path</li>
+          <li>CSV-envelope batch ingestion: one manifest per row, each row validated and accepted or rejected independently</li>
+          <li>Per-file acknowledgement written back to the originating partner's outbox over the protocol they used</li>
+          <li>Idempotent redelivery — a partner re-sending yesterday's file does not double-book the shipments</li>
+          <li>Quarantine for structurally broken files, so one bad upload never stalls the poll loop</li>
+        </ul>
+      </div>
+      <div class="recipe-gen">
+        <h3>Step 1 — Generate the project</h3>
+        <p><strong>Via web UI:</strong> Set the options below, click <em>Generate Microservice</em>, extract the zip into an empty folder, and open your AI tool in that folder:<br>
+          Framework: <code>Spring Boot</code> &nbsp;·&nbsp; Interfaces: <code>FTP</code> (CSVJ) ops: <code>Create · Create Batch</code> &nbsp;·&nbsp; <code>SFTP</code> (CSVJ) ops: <code>Create · Create Batch</code><br>
+          Backends: <code>JPA</code> (PostgreSQL) ops: <code>Create · Create Batch</code> &nbsp;·&nbsp; <code>FTP</code> (JSON) ops: <code>Create</code> &nbsp;·&nbsp; <code>SFTP</code> (JSON) ops: <code>Create</code>
+        </p>
+        <p style="margin-top:0.8rem;"><strong>Via AI tool (MCP):</strong> Open your AI tool in a new empty directory, then paste:<br>
+          <em>"Use the CamelBee MCP server to generate a Spring Boot microservice called manifest-gateway-service (group io.logistics, service manifestgateway). It needs an FTP consumer and an SFTP consumer, both using the CSVJ format, each for create and create-batch. Backends: PostgreSQL via JPA for create and create-batch, an FTP producer using JSON for create only, and an SFTP producer using JSON for create only. Then unzip the generated zip into a folder named after the artifactId, then stop and instruct me to open a fresh AI session inside that folder so the project's AI rules and commands load."</em><br>
+          <span style="font-size:0.86rem; color:var(--text-light);">Once the AI has switched into the project folder, paste the full prompt below in the same session.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="recipe-actions">
+      <button class="btn-copy-main" onclick="copyPrompt('prompt-file-exchange-gateway', this)">Copy Prompt</button>
+      <button class="btn-toggle"    onclick="togglePrompt('block-file-exchange-gateway', this)">Show Full Prompt ▼</button>
+    </div>
+
+    <div class="prompt-block" id="block-file-exchange-gateway" style="display:none;">
+      <div class="prompt-block-bar">
+        <span>paste into Claude Code, Cursor, Codex, or any AI tool (empty directory)</span>
+        <button class="btn-copy-inline" onclick="copyPrompt('prompt-file-exchange-gateway', this)">Copy</button>
+      </div>
+      <pre><code id="prompt-file-exchange-gateway">I need to transform this generated microservice into a B2B Shipment
+Manifest Exchange Gateway. Replace the entire Order/Purchase domain with
+the manifest domain below. Do not deviate from field names, directory
+layout, file naming, table names, or the validation rules specified here.
+
+WHAT THIS SERVICE DOES
+
+Carrier partners deliver shipment manifests as files. Older partners can
+only use FTP; the rest use SFTP. Both transports feed the SAME central
+route - the protocol a partner happens to use must not leak into the
+domain logic. Every file that arrives gets an acknowledgement file written
+back to that partner's outbox over the protocol it came in on.
+
+DOMAIN MODELS
+
+ShipmentManifest  (API + domain model - one per CSV row)
+  manifestId      String     UUID, generated on ingest
+  partnerId       String     from the directory the file arrived in
+  transport       Transport  enum: FTP, SFTP - set by the consumer route
+  manifestRef     String     partner's own reference, max 60, required
+  shipmentDate    LocalDate  required
+  originPort      String     UN/LOCODE, 5 chars
+  destinationPort String     UN/LOCODE, 5 chars
+  carrierScac     String     4 chars
+  containerCount  Integer    1-500
+  grossWeightKg   BigDecimal required, greater than 0
+  lines           ManifestLine[]  1-500 entries
+  status          ManifestStatus  enum: ACCEPTED, REJECTED
+  rejectReasons   String[]   empty when ACCEPTED
+  sourceFile      String     the filename it arrived in
+  receivedAt      Instant
+
+ManifestLine
+  lineNo          Integer    1-based
+  sku             String     max 40
+  description     String     max 200
+  quantity        Integer    greater than 0
+  weightKg        BigDecimal greater than 0
+  hazmatClass     String     nullable, 1-9
+
+ManifestAcknowledgement  (infra model - the JSON written back to partners)
+  ackId, sourceFile, partnerId, transport, receivedAt, processedAt,
+  totalRows, acceptedRows, rejectedRows,
+  results: [ { rowNo, manifestRef, status, manifestId, reasons[] } ]
+
+FILE LAYOUT  (identical on both servers)
+
+  /partners/{partnerId}/in/      polled - manifests arrive here
+  /partners/{partnerId}/out/     acknowledgements written here
+  /partners/{partnerId}/error/   quarantine for unparseable files
+
+  partnerId is taken from the path of the polled file. Never trust a
+  partner id carried inside the file contents.
+
+  Inbound filename:  MANIFEST_{partnerId}_{yyyyMMdd}_{seq}.csv
+  Ack filename:      ACK_{sourceFileWithoutExtension}.json
+
+INBOUND FORMAT  (CSVJ envelope)
+
+Each inbound file is a CSV whose rows carry a contentType column and a
+payload column holding a Base64-encoded JSON body. One row = one
+ShipmentManifest. A single-row file uses the CreateOrder slot; a
+multi-row file uses the CreateOrdersBatch slot. Both slots converge on the
+same validation and persistence logic - write that logic once.
+
+VALIDATION  (per row, independent - one bad row never fails the file)
+
+  1. manifestRef present, max 60 chars
+  2. shipmentDate parses and is not more than 30 days in the past
+  3. originPort and destinationPort are 5 characters and differ
+  4. carrierScac is exactly 4 uppercase letters
+  5. containerCount between 1 and 500
+  6. lines is non-empty and at most 500 entries
+  7. every line has quantity greater than 0 and weightKg greater than 0
+  8. the sum of line weightKg is within 5% of grossWeightKg
+  9. a line with a hazmatClass must also carry a description
+
+A row failing any rule is REJECTED with every reason it failed - collect
+all of them, do not stop at the first. Rejected rows are still persisted,
+with status REJECTED, so a partner can be shown exactly what was wrong.
+
+IDEMPOTENCY  (partners re-send files - this is not optional)
+
+Unique constraint on (partner_id, manifest_ref, shipment_date). On a
+duplicate, do not insert a second row and do not fail the file: reuse the
+existing manifestId and report the row in the acknowledgement with
+status ACCEPTED and reason "duplicate - previously accepted". Re-sending
+yesterday's file must be a no-op, not a double booking.
+
+INGEST FLOW  (central CreateOrder and CreateOrdersBatch routes)
+
+  → consumer route sets partnerId from the path, transport from which
+    consumer fired (FTP or SFTP), and sourceFile from the filename
+  → decode each CSVJ row to a ShipmentManifest
+  → validate each row, collecting all failures
+  → JPA: persist every row, ACCEPTED or REJECTED, honouring the
+    idempotency rule above
+  → build a ManifestAcknowledgement covering every row in the file
+  → write the ack as JSON to /partners/{partnerId}/out/ using the FTP
+    producer when transport is FTP, the SFTP producer when it is SFTP
+  → move the consumed file to the partner's processed directory
+
+  A file that cannot be parsed at all - not valid CSV, or a row whose
+  payload is not valid Base64 JSON - is moved to
+  /partners/{partnerId}/error/ and an acknowledgement is still written
+  with totalRows 0 and a top-level reason. The poll loop must never stall
+  on a bad file.
+
+DATABASE  (tables: SHIPMENT_MANIFESTS, MANIFEST_LINES)
+
+  SHIPMENT_MANIFESTS
+    id                BIGINT        PK, auto-generated
+    manifest_id       VARCHAR(36)   unique, UUID
+    partner_id        VARCHAR(60)
+    transport         VARCHAR(10)
+    manifest_ref      VARCHAR(60)
+    shipment_date     DATE
+    origin_port       VARCHAR(5)
+    destination_port  VARCHAR(5)
+    carrier_scac      VARCHAR(4)
+    container_count   INT
+    gross_weight_kg   DECIMAL(12,3)
+    status            VARCHAR(20)
+    reject_reasons    TEXT          nullable, newline-separated
+    source_file       VARCHAR(255)
+    received_at       TIMESTAMP
+    UNIQUE (partner_id, manifest_ref, shipment_date)
+
+  MANIFEST_LINES
+    id            BIGINT       PK, auto-generated
+    manifest_id   VARCHAR(36)  FK to SHIPMENT_MANIFESTS.manifest_id
+    line_no       INT
+    sku           VARCHAR(40)
+    description   VARCHAR(200)
+    quantity      INT
+    weight_kg     DECIMAL(12,3)
+    hazmat_class  VARCHAR(1)   nullable
+
+  Flyway migration: V1__create_shipment_manifests.sql
+  Put @ToString(exclude = "manifest") on ManifestLine and
+  @ToString(exclude = "lines") on the ShipmentManifest entity so the
+  CamelBee tracer does not recurse.
+
+CONFIGURATION
+
+Both servers are configured per environment, never hard-coded: host, port,
+username, password or private key, base directory, poll delay, and the
+move/error directories. Credentials come from environment variables. The
+SFTP consumer uses key-based auth with a known-hosts file; do not disable
+host key checking outside the test profiles.
+
+TESTING
+
+Add an FTP server and an SFTP server to compose-backends.yml and
+compose-blackbox.yml as ordinary compose services - do not introduce
+per-backend TestContainers classes. Seed partner directories as part of
+the compose setup. Required scenarios:
+  1. FTP single-row file, all valid - assert the persisted row and the ack
+     file content on the FTP server.
+  2. SFTP multi-row batch, mixed - some rows valid, some failing different
+     rules; assert per-row status and that every reason is listed.
+  3. Duplicate re-send - send the same file twice; assert the row count did
+     not change and the ack reports "duplicate - previously accepted".
+  4. Unparseable file - assert it lands in the error directory, an ack is
+     still written, and the next valid file is still processed.
+  5. Weight tolerance - a row whose line weights are 10% off grossWeightKg
+     is REJECTED with exactly that reason.
+
+INSTRUCTIONS
+
+1. Replace the entire Order/Purchase domain - models, mappers, routes,
+   tests, test data files, Flyway migration.
+
+2. Keep both consumers thin: set partnerId, transport and sourceFile, then
+   hand off to the shared central route. All validation, persistence and
+   acknowledgement logic lives in one place, not duplicated per protocol.
+
+3. Update application.yml with the FTP and SFTP connection blocks for both
+   the consumers and the producers, the directory layout, and the poll
+   delays - all environment-overridable.
+
+4. Add the FTP and SFTP services to docker-compose.yml,
+   compose-backends.yml and compose-blackbox.yml, with the partner
+   directory tree seeded.
+
+5. After all changes run unit tests, integration tests, and black-box
+   tests. All must pass.
+
+Follow all patterns in CLAUDE.md and .claude/ exactly.</code></pre>
+    </div>
+  </div>
+
+</div><!-- /recipe-grid -->
+
+<!-- MORE COMING -->
+<div class="coming-soon-section">
+  <h2>More Recipes Coming</h2>
+  <p>
+    Have a use case you'd like to see as a recipe? Open an issue on GitHub —
+    describe your domain, interfaces, and backends and we'll add it to the list.
+  </p>
+  <div class="buttons">
+    <a href="https://github.com/camelbee/camelbee/issues" class="secondary-btn" target="_blank" rel="noopener noreferrer">Request a Recipe →</a>    <a href="https://medium.com/@egekaraosmanoglu" class="secondary-btn" target="_blank" rel="noopener noreferrer">Follow on Medium →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 CamelBee. All rights reserved.</p>
+  <p>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a> |
+    <a href="index.html#get-started">Get Started</a> |
+    <a href="https://github.com/camelbee/camelbee-generator" target="_blank" rel="noopener noreferrer">Generator</a> |
+    <a href="prompt-recipes.html">Prompt Recipes</a> |
+    <a href="index.html">Home</a> |
+    <a href="about.html">About</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="terms.html">Terms</a> | 
+    <a href="https://medium.com/@egekaraosmanoglu" target="_blank" rel="noopener noreferrer">Medium</a> |
+    <a href="https://ginitalent.com" target="_blank" rel="noopener noreferrer">GiniTalent</a>
+  </p>
+</footer>
+
+<script>
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 2200);
+  }).catch(function() {
+    // Fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 2200);
+  });
+}
+
+function togglePrompt(blockId, btn) {
+  const block = document.getElementById(blockId);
+  const isHidden = block.style.display === 'none';
+  block.style.display = isHidden ? 'block' : 'none';
+  btn.textContent = isHidden ? 'Hide Prompt ▲' : 'Show Full Prompt ▼';
+}
+
+function filterRecipes(framework, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    card.style.display = (framework === 'all' || card.dataset.framework === framework) ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What CamelBee is, why it exists, and who builds it.">
+  <link rel="icon" type="image/png" href="images/camelbee_logo_small.png" />
+  <link rel="stylesheet" href="google_style.css">
+  <link rel="stylesheet" href="style.css">
+  <title>About — CamelBee</title>
+  <link rel="canonical" href="https://www.camelbee.io/about.html" />
+  <style>
+    :root {
+      --primary-color: #1a73e8; --text-dark: #202124; --text-light: #5f6368;
+      --border-color: #dadce0; --bg-white: #fff; --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    body { color: var(--text-dark); }
+    .doc { max-width: 820px; margin: 2.5rem auto 4rem auto; padding: 0 1.5rem; line-height: 1.75; }
+    .doc h1 { font-size: 2rem; margin-bottom: 0.3rem; }
+    .doc .updated { color: var(--text-light); font-size: 0.92rem; margin: 0 0 2rem 0; }
+    .doc h2 { font-size: 1.25rem; margin: 2.2rem 0 0.6rem 0; color: var(--text-dark); }
+    .doc h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem 0; }
+    .doc p, .doc li { color: #3c4043; }
+    .doc ul { padding-left: 1.3rem; }
+    .doc li { margin: 0.35rem 0; }
+    .doc a { color: var(--primary-color); }
+    .doc table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    .doc th, .doc td { border: 1px solid var(--border-color); padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+    .doc th { background: #f4f7fb; font-weight: 600; }
+    .todo { background: #fff8e1; border: 1px solid #f5c842; border-radius: var(--radius);
+            padding: 0.9rem 1.1rem; margin: 1.2rem 0; font-size: 0.94rem; }
+    .card { background: var(--bg-white); border: 1px solid var(--border-color);
+            border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.6rem; margin: 1.2rem 0; }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="images/camelbee_logo_small.png" alt="CamelBee Logo"></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#how-it-works">How It Works</a>
+    <a href="index.html#interfaces-backends">Interfaces &amp; Backends</a>
+    <a href="prompt-recipes.html">Prompt Recipes</a>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="index.html#get-started" class="primary-btn" style="padding: 0.5rem 1.2rem; border-radius: var(--radius); font-weight: 700; text-decoration: none;">Get Started</a>
+  </nav>
+</header>
+<div class="doc">
+<h1>About CamelBee</h1>
+
+<h2>The problem</h2>
+<p>Starting an Apache Camel microservice is not hard. Starting one that is actually finished is. The routes are the
+easy part; what takes the week is everything around them — the mappers between model layers, the Docker Compose
+file that stands up a Kafka and a Postgres, the integration tests that prove the backend really received what you
+sent, the black-box tests that run the whole thing end to end, the native build configuration. Most projects ship
+with some of that and an intention to add the rest later.</p>
+
+<p>AI coding tools made this sharper rather than easier. An assistant given an empty directory invents its own
+architecture, its own test patterns and its own idea of how to mock a message broker — slightly differently every
+time. Given a working, opinionated project, the same assistant extends what is already there.</p>
+
+<h2>What CamelBee does about it</h2>
+<p>CamelBee generates the finished version. You choose the interfaces your service exposes and the backends it
+integrates with, and you get a Spring Boot or Quarkus project with the routes, models, mappers, configuration,
+containers, and unit, integration and black-box tests that pass before you have written a line. The test
+infrastructure is written once per technology and reused, which is why a project with Cassandra and Kafka in it
+arrives already knowing how to test Cassandra and Kafka.</p>
+
+<p>Your AI tool then inherits a working reference implementation and a set of rules for how the project fits
+together, so it adapts rather than invents. The embedded debugger shows messages moving through the routes at
+runtime, so you can review what was built by watching it run instead of reading every line.</p>
+
+<h2>Who builds it</h2>
+<p>CamelBee is built by Ege Karaosmanoglu. The generator, the project template and the framework libraries are all open source on
+<a href="https://github.com/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a>; write-ups are
+published on <a href="https://medium.com/@egekaraosmanoglu" target="_blank" rel="noopener noreferrer">Medium</a>.
+Questions and requests are welcome — see the <a href="contact.html">contact page</a>.</p>
+</div>
+<footer>
+  <p>© 2026 CamelBee. All rights reserved.</p>
+  <p>
+    <a href="https://github.com/camelbee/camelbee" target="_blank" rel="noopener noreferrer">GitHub</a> |
+    <a href="index.html#get-started">Get Started</a> |
+    <a href="https://github.com/camelbee/camelbee-generator" target="_blank" rel="noopener noreferrer">Generator</a> |
+    <a href="prompt-recipes.html">Prompt Recipes</a> |
+    <a href="about.html">About</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="terms.html">Terms</a> |
+    <a href="https://medium.com/@egekaraosmanoglu" target="_blank" rel="noopener noreferrer">Medium</a>
+  </p>
+</footer>
+</body>
+</html>

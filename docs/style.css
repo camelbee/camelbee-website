@@ -1,0 +1,154 @@
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #fafafa;
+  color: #333;
+}
+
+header {
+  background: #ffffff;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header img {
+  height: 48px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #4285F4;
+}
+
+.hero {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #fff;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.hero .buttons a {
+  margin: 0 1rem;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.primary-btn {
+  background-color: #4285F4;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #3367D6;
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background-color: #f0f4ff;
+  color: #4285F4;
+  border: 1px solid #d0ddf7;
+}
+
+.secondary-btn:hover {
+  background-color: #dce6fa;
+  color: #3367D6;
+}
+
+.section {
+  padding: 2rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #1a1a2e;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2rem;
+}
+
+.feature-card {
+  flex: 1 1 220px;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  border: 1px solid #eee;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.feature-card:hover {
+  box-shadow: 0 4px 16px rgba(66, 133, 244, 0.12);
+  transform: translateY(-2px);
+}
+
+iframe {
+  width: 100%;
+  max-width: 720px;
+  height: 405px;
+  border: none;
+  margin: auto;
+  display: block;
+}
+
+footer {
+  background: #1a1a2e;
+  color: #9ca3af;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+}
+
+footer a {
+  color: #82b1ff;
+  text-decoration: none;
+  margin: 0 0.5rem;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: #4285F4;
+}
