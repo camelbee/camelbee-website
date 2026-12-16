@@ -152,3 +152,18 @@ footer a {
 footer a:hover {
   color: #4285F4;
 }
+
+/* Phones and small tablets: wrap the menu instead of running off the screen */
+@media (max-width: 1000px) {
+  header { flex-wrap: wrap; justify-content: center; position: static; padding: 0.75rem 1rem; }
+  header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; }
+  header nav a { margin: 0; white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+  .doc table { display: block; overflow-x: auto; }
+  .recipe-card .recipe-badges { flex-wrap: wrap; min-width: 0; }
+  .recipe-card .badge { white-space: normal; }
+  .gen-col, .gen-core, .feature-card, .recipe-card { box-sizing: border-box; min-width: 0; }
+  pre, code, .doc a { overflow-wrap: anywhere; }
+}
